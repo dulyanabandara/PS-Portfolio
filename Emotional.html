@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Emotional Intelligence | ProfSkills</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .unified-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(145deg, #f0f4fc 0%, #e8eefa 40%, #e0e8f5 100%);
+        }
+
+        .unified-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(65, 88, 208, 0.06), transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(200, 80, 192, 0.05), transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(255, 140, 66, 0.04), transparent 50%);
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-soft1 { width: 500px; height: 500px; background: #4158D0; top: -150px; left: -100px; animation: floatSoft 22s infinite alternate; }
+        .orb-soft2 { width: 450px; height: 450px; background: #C850C0; bottom: -120px; right: -80px; animation: floatSoft 24s infinite alternate reverse; }
+        .orb-soft3 { width: 350px; height: 350px; background: #FF8C42; top: 45%; left: 65%; animation: floatSoft 19s infinite alternate; }
+
+        @keyframes floatSoft {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -25px) scale(1.08); }
+        }
+
+        /* ========= ROUNDED PROFESSIONAL NAVBAR ========= */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 60px !important;
+            padding: 0.7rem 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(65, 88, 208, 0.12);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            top: 12px;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #2b3bb3, #b13e9e, #e56b2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b !important;
+            margin: 0 0.2rem;
+            padding: 0.55rem 1.2rem !important;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(65, 88, 208, 0.1);
+            color: #4158D0 !important;
+        }
+
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            border-radius: 28px;
+            padding: 0.7rem 0.5rem;
+            min-width: 310px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            margin-top: 12px;
+        }
+
+        .dropdown-item {
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .dropdown-item i { width: 28px; font-size: 1rem; color: #4158D0; }
+        .dropdown-item:hover { background: #f0f3ff; transform: translateX(5px); color: #1e2a5c; }
+        .dropdown-item:hover i { color: #C850C0; }
+        .dropdown-divider { margin: 0.5rem 0.8rem; border-color: #eef2ff; }
+
+        /* Module Header */
+        .module-header {
+            padding: 8rem 0 3rem;
+            position: relative;
+        }
+
+        .module-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2d3a5e;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px -10px rgba(65, 88, 208, 0.2);
+        }
+
+        .module-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Definition Hero with Image */
+        .definition-hero {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.08), rgba(200, 80, 192, 0.06));
+            border-radius: 48px;
+            padding: 2.8rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+        .definition-hero:hover { transform: translateY(-5px); box-shadow: 0 25px 45px -20px rgba(65, 88, 208, 0.3); }
+        .hero-image-container { border-radius: 32px; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15); transition: all 0.4s ease; }
+        .hero-image-container:hover { transform: scale(1.02); }
+        .hero-image { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+        .hero-image-container:hover .hero-image { transform: scale(1.05); }
+        .definition-text { font-size: 1.15rem; line-height: 1.65; color: #2d3a5e; }
+        .definition-highlight { background: linear-gradient(135deg, #4158D0, #C850C0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+        /* Content Cards */
+        .content-section { margin: 4rem 0; }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+        .content-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.4s;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px -20px rgba(65, 88, 208, 0.2);
+        }
+        .content-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.94); box-shadow: 0 30px 60px -20px rgba(65, 88, 208, 0.3); }
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.6));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #4158D0;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* EI Components Grid */
+        .ei-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .ei-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 15px 30px -15px rgba(65, 88, 208, 0.2);
+            border-bottom: 4px solid #4158D0;
+        }
+        .ei-card:hover { transform: translateY(-8px); }
+        .ei-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .ei-card h4 { font-weight: 800; margin-bottom: 0.8rem; }
+        .ei-card p { color: #475569; font-size: 0.9rem; line-height: 1.5; }
+
+        /* IQ vs EQ Comparison */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .compare-iq {
+            background: rgba(65, 88, 208, 0.08);
+            border-radius: 28px;
+            padding: 1.8rem;
+            border-left: 5px solid #4158D0;
+        }
+        .compare-eq {
+            background: rgba(200, 80, 192, 0.08);
+            border-radius: 28px;
+            padding: 1.8rem;
+            border-left: 5px solid #C850C0;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 40px;
+            padding: 2.5rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 20px;
+            font-size: 10rem;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+        }
+        .quote-text { font-size: 1.3rem; font-style: italic; position: relative; z-index: 1; }
+        .quote-author { margin-top: 1rem; font-size: 0.9rem; opacity: 0.9; }
+
+        /* Reflection Box */
+        .reflection-box {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            border-radius: 40px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .reflection-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+        }
+
+        /* Highlight Learning */
+        .highlight-learning {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.12), rgba(200, 80, 192, 0.1));
+            border-radius: 40px;
+            padding: 2rem;
+            border-left: 6px solid #4158D0;
+        }
+        .learning-bullet { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; font-size: 0.95rem; }
+        .learning-bullet i { color: #10b981; }
+
+        /* Navigation */
+        .module-nav { display: flex; justify-content: space-between; margin: 4rem 0; }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: #2d3a5e;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-btn:hover { background: linear-gradient(135deg, #4158D0, #C850C0); color: white; transform: translateX(-8px); border-color: transparent; }
+        .nav-btn.next:hover { transform: translateX(8px); }
+
+        footer {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 5rem;
+            border-radius: 60px 60px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .module-title { font-size: 2.5rem; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .navbar { width: 94%; padding: 0.5rem 1.2rem; border-radius: 40px !important; }
+            .navbar-brand { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="unified-bg"></div>
+    <div class="ambient-orb orb-soft1"></div>
+    <div class="ambient-orb orb-soft2"></div>
+    <div class="ambient-orb orb-soft3"></div>
+
+    <!-- ROUNDED PROFESSIONAL NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="Home.html">✨ ProfSkills</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Home.html">🏠 Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">📚 All Modules</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="Intro.html"><i class="fas fa-user-graduate"></i> Employability Skills</a></li>
+                            <li><a class="dropdown-item" href="cv.html"><i class="fas fa-file-alt"></i> CV & Cover Letters</a></li>
+                            <li><a class="dropdown-item" href="InterviewSkills.html"><i class="fas fa-users"></i> Interview Skills</a></li>
+                            <li><a class="dropdown-item" href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Writing</a></li>
+                            <li><a class="dropdown-item" href="Emotional.html"><i class="fas fa-heart"></i> Emotional Intelligence</a></li>
+                            <li><a class="dropdown-item" href="Negotiation.html"><i class="fas fa-handshake"></i> Negotiation Skills</a></li>
+                            <li><a class="dropdown-item" href="Telephone.html"><i class="fas fa-envelope"></i> Email & Telephone Etiquette</a></li>
+                            <li><a class="dropdown-item" href="Dining.html"><i class="fas fa-utensils"></i> Dining Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="Grooming.html"><i class="fas fa-user-check"></i> Grooming Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="CodeOfEthics.html"><i class="fas fa-shield-alt"></i> Code of Ethics IT</a></li>
+                            <li><a class="dropdown-item" href="Project.html"><i class="fas fa-users-cog"></i> Our Project</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="module-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center" data-aos="fade-up">
+                    <div class="module-badge" style="margin: 0 auto 2rem auto;">
+                        <i class="fas fa-heart"></i>
+                        <span>MODULE 5 • EMOTIONAL INTELLIGENCE</span>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h1 class="module-title">Mastering <span class="gradient-text">Emotional Intelligence</span></h1>
+                    <p style="font-size: 1.2rem; color: #4a5b7a; max-width: 700px; margin: 0 auto;">Understanding emotions, building self-awareness, and developing the skills that drive personal and professional success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <!-- Definition Hero with Image -->
+            <div class="definition-hero" data-aos="fade-up">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 text-center">
+                        <div class="hero-image-container">
+                            <img src="pic9.png" alt="Emotional Intelligence" class="hero-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="definition-text">
+                            <p><span class="definition-highlight">Emotional Intelligence (EI)</span> is the ability to perceive, understand, and manage one's own emotions and relationships. It involves being aware of emotions in oneself and others and using this awareness to guide thinking and behavior. Emotionally intelligent individuals can motivate themselves, read social cues, and build strong relationships.</p>
+                            <p class="mt-3">As Salovey and Mayer (1990) defined it: <span class="definition-highlight">"The ability to monitor one's own and other people's emotions, to discriminate between different emotions and label them appropriately, and to use emotional information to guide thinking and behavior."</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Components of EI -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fas fa-brain"></i></div>
+                <h2 class="section-title">The 5 Pillars of Emotional Intelligence</h2>
+                <p>Based on Daniel Goleman's framework, these interconnected domains form the foundation of EI.</p>
+                
+                <div class="ei-grid">
+                    <div class="ei-card"><div class="ei-icon"><i class="fas fa-eye"></i></div><h4>Self-Awareness</h4><p>Knowing what you're feeling when you're feeling it. Recognizing the powerful connection between feelings and behavior, identifying strengths and limitations.</p></div>
+                    <div class="ei-card"><div class="ei-icon"><i class="fas fa-sliders-h"></i></div><h4>Self-Regulation</h4><p>Expressing emotions at the right time, place, and way. Controlling behavior, emotions, and thoughts in pursuit of long-term goals aligned with core values.</p></div>
+                    <div class="ei-card"><div class="ei-icon"><i class="fas fa-rocket"></i></div><h4>Motivation</h4><p>Delaying gratification and persevering through setbacks. Intrinsic motivation driven by inner needs rather than external rewards like fame or wealth.</p></div>
+                    <div class="ei-card"><div class="ei-icon"><i class="fas fa-heart"></i></div><h4>Empathy</h4><p>Sensing what others are feeling and seeing their perspectives. Listening for emotion and making people feel understood.</p></div>
+                    <div class="ei-card"><div class="ei-icon"><i class="fas fa-users"></i></div><h4>Social Skills</h4><p>Interacting comfortably and cooperating with others. Influence, communication, conflict management, collaboration, and building bonds.</p></div>
+                </div>
+            </div>
+
+            <!-- IQ vs EQ -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h2 class="section-title">IQ vs. EQ: What Matters More?</h2>
+                
+                <div class="compare-grid">
+                    <div class="compare-iq">
+                        <h4><i class="fas fa-brain me-2"></i>Intelligence Quotient (IQ)</h4>
+                        <p>Measures cognitive abilities — learning, reasoning, problem-solving, and understanding complex ideas.</p>
+                        <hr>
+                        <p class="small text-muted">IQ can help you excel in academic settings and certain careers requiring strong cognitive skills.</p>
+                    </div>
+                    <div class="compare-eq">
+                        <h4><i class="fas fa-heart me-2"></i>Emotional Quotient (EQ)</h4>
+                        <p>Measures ability to understand, use, and manage emotions to achieve goals and influence others.</p>
+                        <hr>
+                        <p class="small text-muted">Research suggests EQ may be even more important than IQ for success in many careers.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-learning mt-4">
+                    <p class="mb-0"><strong><i class="fas fa-gem me-2" style="color: #4158D0;"></i>My Understanding:</strong> IQ and EQ work best together. While IQ opens doors, EQ helps me navigate relationships, manage stress, and lead effectively. Emotional intelligence is especially valuable for leaders — without it, even technical excellence can't prevent disengagement and high turnover.</p>
+                </div>
+            </div>
+
+            <!-- Emotional Leakage & Reading Emotions -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fas fa-face-smile"></i></div>
+                <h2 class="section-title">How We Read Emotions: Emotional Leakage</h2>
+                <p>Emotions reveal themselves through subtle cues — often without words.</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="fas fa-microphone-alt me-2" style="color: #4158D0;"></i> <strong>Voice</strong> — Tone, pitch, and pace</li>
+                            <li class="mb-2"><i class="fas fa-lungs me-2" style="color: #4158D0;"></i> <strong>Breathing</strong> — Shallow or deep patterns</li>
+                            <li class="mb-2"><i class="fas fa-hand-paper me-2" style="color: #4158D0;"></i> <strong>Skin</strong> — Sweating, flushing, temperature changes</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="fas fa-dumbbell me-2" style="color: #C850C0;"></i> <strong>Muscle tone & movement</strong> — Posture, tension, gestures</li>
+                            <li class="mb-2"><i class="fas fa-bolt me-2" style="color: #C850C0;"></i> <strong>Energy level</strong> — Excitement, fatigue, agitation</li>
+                            <li class="mb-2"><i class="fas fa-face-meh me-2" style="color: #C850C0;"></i> <strong>Facial expression</strong> — Micro-expressions, eye contact</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Self-Regulation Strategies -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-icon"><i class="fas fa-hand-peace"></i></div>
+                <h2 class="section-title">Self-Regulation Development Strategies</h2>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 rounded-4" style="background: rgba(65,88,208,0.05);">
+                            <h5><i class="fas fa-spa me-2" style="color: #10b981;"></i>Mindfulness</h5>
+                            <p class="small">"The awareness that arises from paying attention, on purpose, in the present moment and non-judgementally." — Jon Kabat-Zinn. Practices like mindful breathing create space between stimulus and response.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 rounded-4" style="background: rgba(200,80,192,0.05);">
+                            <h5><i class="fas fa-sync-alt me-2" style="color: #C850C0;"></i>Cognitive Re-appraisal</h5>
+                            <p class="small">Choosing to change thought patterns by reinterpreting situations. Your partner arriving late doesn't imply disrespect — they may simply not respect time.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 rounded-4" style="background: rgba(255,140,66,0.05);">
+                            <h5><i class="fas fa-check-circle me-2" style="color: #FF8C42;"></i>Acceptance</h5>
+                            <p class="small">Sometimes situations cannot be changed. Acceptance manages emotions without endless rumination or sustained strong emotion.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 rounded-4" style="background: rgba(16,185,129,0.05);">
+                            <h5><i class="fas fa-lightbulb me-2" style="color: #10b981;"></i>Problem Solving</h5>
+                            <p class="small">Calmly examining options and being creative with solutions reduces anxiety, worry, and distracting thoughts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+          
+
+            <!-- My Reflection -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h2 class="section-title">My Reflection</h2>
+                
+                <div class="reflection-box">
+                    <p style="font-size: 1.1rem;">"This module transformed how I understand myself and others. I've learned that emotional intelligence isn't about suppressing feelings — it's about recognizing them, understanding their source, and responding intentionally rather than reacting automatically. The distinction between IQ and EQ gave me clarity: technical skills got me here, but emotional intelligence will take me further."</p>
+                    <p class="mt-3"><i class="fas fa-check-circle me-2"></i> I am committed to developing my emotional intelligence daily.</p>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(65,88,208,0.05), rgba(65,88,208,0.02));">
+                            <h5><i class="fas fa-lightbulb me-2" style="color: #4158D0;"></i> Key Takeaways:</h5>
+                            <ul class="mb-0">
+                                <li>EI = ability to perceive, understand, and manage emotions</li>
+                                <li>5 pillars: Self-awareness, Self-regulation, Motivation, Empathy, Social Skills</li>
+                                <li>IQ gets the interview; EQ gets the promotion</li>
+                                <li>Emotional leakage reveals true feelings</li>
+                                <li>EI can be developed through practice</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(200,80,192,0.05), rgba(200,80,192,0.02));">
+                            <h5><i class="fas fa-rocket me-2" style="color: #C850C0;"></i> My Action Plan:</h5>
+                            <ul class="mb-0">
+                                <li>Practice mindful breathing daily (5 minutes)</li>
+                                <li>Pause 7 seconds before responding to triggers</li>
+                                <li>Ask "What am I feeling?" and name the emotion</li>
+                                <li>Actively listen without planning my response</li>
+                                <li>Reflect on emotional reactions weekly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <span class="badge" style="background: linear-gradient(135deg, #4158D0, #C850C0); color: white; padding: 0.8rem 2rem; border-radius: 60px; font-size: 1rem;">
+                        <i class="fas fa-star me-2"></i> Emotionally intelligent and ready to lead with empathy
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="module-nav">
+            <a href="portfolio.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous: Portfolio Writing</a>
+            <a href="Negotiation.html" class="nav-btn next">Next: Negotiation Skills <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="mb-2">✨ ProfSkills</h3>
+                    <p style="opacity: 0.7;">Module 8: Emotional Intelligence • Understanding Self and Others</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2026 Professional Skills Portfolio | SLIIT CITY UNI | HDIT</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50, easing: 'ease-out-cubic' });
+        window.addEventListener('scroll', function() { 
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50); 
+        });
+    </script>
+</body>
+</html>

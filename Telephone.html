@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email & Telephone Etiquettes | ProfSkills</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .unified-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(145deg, #f0f4fc 0%, #e8eefa 40%, #e0e8f5 100%);
+        }
+
+        .unified-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(65, 88, 208, 0.06), transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(200, 80, 192, 0.05), transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(255, 140, 66, 0.04), transparent 50%);
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-soft1 { width: 500px; height: 500px; background: #4158D0; top: -150px; left: -100px; animation: floatSoft 22s infinite alternate; }
+        .orb-soft2 { width: 450px; height: 450px; background: #C850C0; bottom: -120px; right: -80px; animation: floatSoft 24s infinite alternate reverse; }
+        .orb-soft3 { width: 350px; height: 350px; background: #FF8C42; top: 45%; left: 65%; animation: floatSoft 19s infinite alternate; }
+
+        @keyframes floatSoft {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -25px) scale(1.08); }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            border-radius: 60px !important;
+            padding: 0.7rem 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(65, 88, 208, 0.12);
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            top: 12px;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #2b3bb3, #b13e9e, #e56b2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b !important;
+            margin: 0 0.2rem;
+            padding: 0.55rem 1.2rem !important;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(65, 88, 208, 0.1);
+            color: #4158D0 !important;
+        }
+
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            border-radius: 28px;
+            padding: 0.7rem 0.5rem;
+            min-width: 310px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            margin-top: 12px;
+        }
+
+        .dropdown-item {
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .dropdown-item i { width: 28px; font-size: 1rem; color: #4158D0; }
+        .dropdown-item:hover { background: #f0f3ff; transform: translateX(5px); color: #1e2a5c; }
+        .dropdown-item:hover i { color: #C850C0; }
+        .dropdown-divider { margin: 0.5rem 0.8rem; border-color: #eef2ff; }
+
+        /* Module Header */
+        .module-header {
+            padding: 8rem 0 3rem;
+            position: relative;
+        }
+
+        .module-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2d3a5e;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px -10px rgba(65, 88, 208, 0.2);
+        }
+
+        .module-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Definition Hero */
+        .definition-hero {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.1), rgba(200, 80, 192, 0.08));
+            border-radius: 48px;
+            padding: 2.8rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(65, 88, 208, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px -15px rgba(65, 88, 208, 0.15);
+        }
+        .definition-hero:hover { transform: translateY(-5px); box-shadow: 0 25px 45px -18px rgba(65, 88, 208, 0.25); }
+        .hero-image-container { border-radius: 28px; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15); transition: all 0.4s ease; }
+        .hero-image-container:hover { transform: scale(1.02); }
+        .hero-image { width: 100%; height: auto; display: block; }
+        .definition-text { font-size: 1.15rem; line-height: 1.65; color: #2d3a5e; }
+        .definition-highlight { background: linear-gradient(135deg, #4158D0, #C850C0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+        /* Content Cards */
+        .content-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 44px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.4s;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px -20px rgba(65, 88, 208, 0.15);
+        }
+        .content-card:hover { transform: translateY(-6px); background: rgba(255, 255, 255, 0.94); box-shadow: 0 30px 50px -20px rgba(65, 88, 208, 0.25); }
+        .card-icon {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.7));
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #4158D0;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 20px -8px rgba(65, 88, 208, 0.2);
+        }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+
+        /* Rules Grid */
+        .rules-grid, .telephone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .rule-card, .phone-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 25px -12px rgba(65, 88, 208, 0.12);
+            border: 1px solid rgba(65, 88, 208, 0.08);
+        }
+        .rule-card:hover, .phone-card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px -15px rgba(65, 88, 208, 0.2); background: white; }
+        .rule-number, .phone-icon {
+            display: inline-flex;
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 18px;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .rule-title, .phone-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .rule-desc, .phone-desc { font-size: 0.85rem; color: #5b6e8c; line-height: 1.5; }
+
+        /* Email Comparison with Images */
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .comparison-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        .comparison-card:hover { transform: translateY(-5px); box-shadow: 0 25px 40px -15px rgba(65, 88, 208, 0.2); }
+        .comparison-header {
+            padding: 1.2rem 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .comparison-good .comparison-header { background: rgba(16, 185, 129, 0.1); color: #10b981; border-bottom: 2px solid #10b981; }
+        .comparison-bad .comparison-header { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-bottom: 2px solid #ef4444; }
+        .comparison-image {
+            width: 100%;
+            padding: 1rem;
+            background: #f8fafd;
+            text-align: center;
+        }
+        .comparison-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .image-placeholder {
+            background: linear-gradient(135deg, #f0f4fc, #e8eefa);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed rgba(65, 88, 208, 0.3);
+        }
+        .image-placeholder i { font-size: 2.5rem; color: #4158D0; margin-bottom: 0.8rem; display: block; }
+        .image-placeholder p { margin: 0; color: #6b7280; font-size: 0.85rem; }
+
+        /* Telephone Do's & Don'ts with Images */
+        .tel-dodont-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .tel-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        .tel-card:hover { transform: translateY(-5px); }
+        .tel-header {
+            padding: 1.2rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .tel-do .tel-header { background: rgba(16, 185, 129, 0.1); color: #10b981; border-bottom: 2px solid #10b981; }
+        .tel-dont .tel-header { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-bottom: 2px solid #ef4444; }
+        .tel-image {
+            padding: 1.5rem;
+            background: #f8fafd;
+            text-align: center;
+        }
+        .tel-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .tel-list {
+            padding: 1.5rem;
+        }
+        .tel-list ul { list-style: none; padding: 0; margin: 0; }
+        .tel-list li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; }
+
+        /* Survival Task Activity Section */
+        .survival-task {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.08), rgba(200, 80, 192, 0.06));
+            border-radius: 44px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .survival-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .survival-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        .survival-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .survival-scenario {
+            background: rgba(0,0,0,0.03);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #4158D0;
+        }
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        .item-badge {
+            background: white;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid rgba(65,88,208,0.1);
+        }
+        .selected-items-list {
+            list-style: none;
+            padding: 0;
+        }
+        .selected-items-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .item-name { font-weight: 700; color: #4158D0; }
+        .item-reason { font-size: 0.85rem; color: #5b6e8c; flex: 1; margin-left: 1rem; }
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .role-card {
+            background: white;
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+        }
+        .role-card:hover { transform: translateX(5px); background: rgba(65,88,208,0.05); }
+        .role-name { font-weight: 600; font-size: 0.9rem; }
+        .role-desc { font-size: 0.75rem; color: #6b7280; }
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .activity-photo {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .activity-photo:hover { transform: translateY(-5px); box-shadow: 0 20px 35px -15px rgba(65, 88, 208, 0.2); }
+        .activity-photo img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .photo-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #f0f4fc, #e8eefa);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #4158D0;
+        }
+        .photo-placeholder i { font-size: 2.5rem; }
+        .photo-caption {
+            padding: 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: white;
+            border-top: 1px solid #eef2ff;
+        }
+
+        .stat-dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-dash-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .stat-dash-item:hover { transform: translateY(-5px); background: white; }
+        .stat-dash-number { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #4158D0, #C850C0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .reflection-box {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            border-radius: 44px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .reflection-box::before { content: '"'; position: absolute; top: -20px; left: 25px; font-size: 9rem; color: rgba(255, 255, 255, 0.05); font-family: serif; }
+
+        .module-nav { display: flex; justify-content: space-between; margin: 4rem 0; }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: #2d3a5e;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-btn:hover { background: linear-gradient(135deg, #4158D0, #C850C0); color: white; transform: translateX(-6px); border-color: transparent; box-shadow: 0 8px 20px rgba(65, 88, 208, 0.3); }
+        .nav-btn.next:hover { transform: translateX(6px); }
+
+        footer {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 5rem;
+            border-radius: 60px 60px 0 0;
+        }
+
+        @media (max-width: 992px) {
+            .comparison-row { grid-template-columns: 1fr; }
+            .tel-dodont-row { grid-template-columns: 1fr; }
+            .photo-gallery { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .module-title { font-size: 2.5rem; }
+            .stat-dashboard { grid-template-columns: repeat(2, 1fr); }
+            .navbar { width: 94%; padding: 0.5rem 1.2rem; border-radius: 40px !important; }
+            .selected-items-list li { flex-direction: column; }
+            .item-reason { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="unified-bg"></div>
+    <div class="ambient-orb orb-soft1"></div>
+    <div class="ambient-orb orb-soft2"></div>
+    <div class="ambient-orb orb-soft3"></div>
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="Home.html">✨ ProfSkills</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Home.html">🏠 Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">📚 All Modules</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="Intro.html"><i class="fas fa-user-graduate"></i> Employability Skills</a></li>
+                            <li><a class="dropdown-item" href="cv.html"><i class="fas fa-file-alt"></i> CV & Cover Letters</a></li>
+                            <li><a class="dropdown-item" href="InterviewSkills.html"><i class="fas fa-users"></i> Interview Skills</a></li>
+                            <li><a class="dropdown-item" href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Writing</a></li>
+                            <li><a class="dropdown-item" href="Emotional.html"><i class="fas fa-heart"></i> Emotional Intelligence</a></li>
+                            <li><a class="dropdown-item" href="Negotiation.html"><i class="fas fa-handshake"></i> Negotiation Skills</a></li>
+                            <li><a class="dropdown-item" href="Telephone.html"><i class="fas fa-envelope"></i> Email & Telephone Etiquette</a></li>
+                            <li><a class="dropdown-item" href="Dining.html"><i class="fas fa-utensils"></i> Dining Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="Grooming.html"><i class="fas fa-user-check"></i> Grooming Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="CodeOfEthics.html"><i class="fas fa-shield-alt"></i> Code of Ethics IT</a></li>
+                            <li><a class="dropdown-item" href="Project.html"><i class="fas fa-users-cog"></i> Our Project</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="module-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center" data-aos="fade-up">
+                    <div class="module-badge" style="margin: 0 auto 2rem auto;"><i class="fas fa-envelope"></i><span>MODULE 7 • BUSINESS COMMUNICATION</span><i class="fas fa-star"></i></div>
+                    <h1 class="module-title">Email & Telephone <span class="gradient-text">Etiquettes</span></h1>
+                    <p style="font-size: 1.2rem; color: #4a5b7a; max-width: 700px; margin: 0 auto;">Mastering professional communication — from writing effective emails to handling phone calls with confidence and courtesy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <!-- Definition Hero -->
+            <div class="definition-hero" data-aos="fade-up">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 text-center">
+                        <div class="hero-image-container">
+                            <img src="15.png" alt="Business Communication" class="hero-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="definition-text">
+                            <p><span class="definition-highlight">Etiquette</span> is the set of rules that indicate the "correct" way to behave in a certain time and place. In the professional world, how you communicate — whether through email or over the phone — says everything about your professionalism.</p>
+                            <p class="mt-3">I learned that <span class="definition-highlight">93% of communication is non-verbal</span>, but on the phone and in emails, your words, tone, and structure become your entire presence. Mastering these skills is essential for career success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why This Matters -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h2 class="section-title">Why This Matters</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-3"><div class="stat-dash-item"><div class="stat-dash-number">6 sec</div><p class="mb-0">to make first impression</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="stat-dash-item"><div class="stat-dash-number">75%</div><p class="mb-0">judge professionalism by email</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="stat-dash-item"><div class="stat-dash-number">80%</div><p class="mb-0">find phone eating rude</p></div></div>
+                </div>
+                <p class="text-muted text-center">Every call and email shapes how others perceive you — and your organization.</p>
+            </div>
+
+            <!-- Email Etiquettes Rules -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fas fa-envelope"></i></div>
+                <h2 class="section-title">Email Etiquettes: What I Learned</h2>
+                <div class="rules-grid">
+                    <div class="rule-card"><div class="rule-number">1</div><div class="rule-title">Always Include a Subject Line</div><div class="rule-desc">The subject line tells the recipient what the email is about. Without it, your email might be ignored or marked as spam.</div></div>
+                    <div class="rule-card"><div class="rule-number">2</div><div class="rule-title">Use Proper Greetings</div><div class="rule-desc">"Good morning" or "Good afternoon" are always appropriate. "Hey" is only for friends.</div></div>
+                    <div class="rule-card"><div class="rule-number">3</div><div class="rule-title">Don't Write in ALL CAPS</div><div class="rule-desc">Writing in all capitals conveys shouting. It's annoying and can trigger unintended negative responses.</div></div>
+                    <div class="rule-card"><div class="rule-number">4</div><div class="rule-title">No Confidential Information</div><div class="rule-desc">Never send medical info, bank details, or Social Security numbers via email.</div></div>
+                    <div class="rule-card"><div class="rule-number">5</div><div class="rule-title">Avoid Abbreviations & Emoticons</div><div class="rule-desc">LOL, IDK, and emojis belong in text messages, not professional emails.</div></div>
+                    <div class="rule-card"><div class="rule-number">6</div><div class="rule-title">THINK Before You Send</div><div class="rule-desc">Ask: Is this relevant? Will it benefit anyone? Could it offend? If yes — DO NOT SEND.</div></div>
+                    <div class="rule-card"><div class="rule-number">7</div><div class="rule-title">Use Correct Grammar</div><div class="rule-desc">Proofread every email. Grammar mistakes can eliminate you from job offers.</div></div>
+                    <div class="rule-card"><div class="rule-number">8</div><div class="rule-title">Don't Forward Unnecessary Emails</div><div class="rule-desc">Only forward if you add a personal comment and if it's valuable.</div></div>
+                </div>
+            </div>
+
+            <!-- Good vs Bad Email Comparison WITH IMAGES -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-icon"><i class="fas fa-file-signature"></i></div>
+                <h2 class="section-title">Good vs Bad Email: A Real Comparison</h2>
+                
+                <div class="comparison-row">
+                    <div class="comparison-card comparison-good">
+                        <div class="comparison-header"><i class="fas fa-check-circle fa-lg"></i><span>PROFESSIONAL EMAIL (DO THIS)</span></div>
+                        <div class="comparison-image">
+                            <img src="11.png" alt="Professional Email Example" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                            <div class="image-placeholder" style="display: none;"><i class="fas fa-image"></i><p>📸 Add your "Good Email" screenshot here</p></div>
+                        </div>
+                        <div class="comparison-header" style="border: none; background: transparent; padding: 0.5rem 1.5rem 1.5rem;">
+                            <small class="text-muted">Clear subject line • Professional closing</small>
+                        </div>
+                    </div>
+                    <div class="comparison-card comparison-bad">
+                        <div class="comparison-header"><i class="fas fa-times-circle fa-lg"></i><span>UNPROFESSIONAL EMAIL (AVOID THIS)</span></div>
+                        <div class="comparison-image">
+                            <img src="12.jpeg.jpg" alt="Unprofessional Email Example" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                            <div class="image-placeholder" style="display: none;"><i class="fas fa-image"></i><p>📸 Add your "Bad Email" screenshot here</p></div>
+                        </div>
+                        <div class="comparison-header" style="border: none; background: transparent; padding: 0.5rem 1.5rem 1.5rem;">
+                            <small class="text-muted">No subject • Missing signature</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telephone Etiquettes Rules -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fas fa-phone-alt"></i></div>
+                <h2 class="section-title">Telephone Etiquettes: Key Takeaways</h2>
+                <div class="telephone-grid">
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-clock"></i></div><div class="phone-title">Answer within 3 rings</div><div class="phone-desc">Shows respect for caller's time</div></div>
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-smile"></i></div><div class="phone-title">Smile while speaking</div><div class="phone-desc">It makes your voice sound warm and friendly</div></div>
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-microphone"></i></div><div class="phone-title">Speak directly into mouthpiece</div><div class="phone-desc">Don't eat or chew gum while on calls</div></div>
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-pause"></i></div><div class="phone-title">Ask before putting on hold</div><div class="phone-desc">"May I put you on hold?" — wait for response</div></div>
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-exchange-alt"></i></div><div class="phone-title">Explain before transferring</div><div class="phone-desc">Tell caller why and where you're transferring</div></div>
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-pen"></i></div><div class="phone-title">Take accurate messages</div><div class="phone-desc">Get name, number, reason, and time of call</div></div>
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-comment"></i></div><div class="phone-title">Use positive language</div><div class="phone-desc">"I'd be happy to help" instead of "I don't know"</div></div>
+                    <div class="phone-card"><div class="phone-icon"><i class="fas fa-hand-peace"></i></div><div class="phone-title">End positively</div><div class="phone-desc">Thank the caller and summarize next steps</div></div>
+                </div>
+            </div>
+
+            <!-- Telephone Do's & Don'ts WITH IMAGES -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-icon"><i class="fas fa-thumbs-up"></i></div>
+                <h2 class="section-title">Telephone Etiquette: Do's & Don'ts</h2>
+                <div class="tel-dodont-row">
+                    <div class="tel-card tel-do">
+                        <div class="tel-header"><i class="fas fa-check-circle fa-lg"></i><span>DO's — Professional Telephone Habits</span></div>
+                        <div class="tel-image">
+                            <img src="13.png" alt="Telephone Do's" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                            <div class="image-placeholder" style="display: none;"><i class="fas fa-phone-alt"></i><p>📸 Add your "Telephone Do's" image here</p></div>
+                        </div>
+                        <div class="tel-list"><ul><li><i class="fas fa-check-circle" style="color: #10b981;"></i> Answer within 3 rings</li><li><i class="fas fa-check-circle" style="color: #10b981;"></i> Smile while speaking — it changes your tone</li><li><i class="fas fa-check-circle" style="color: #10b981;"></i> Identify yourself and your company</li><li><i class="fas fa-check-circle" style="color: #10b981;"></i> Ask before putting someone on hold</li><li><i class="fas fa-check-circle" style="color: #10b981;"></i> Take accurate notes during calls</li><li><i class="fas fa-check-circle" style="color: #10b981;"></i> Thank the caller before hanging up</li></ul></div>
+                    </div>
+                    <div class="tel-card tel-dont">
+                        <div class="tel-header"><i class="fas fa-times-circle fa-lg"></i><span>DON'Ts — Habits to Avoid</span></div>
+                        <div class="tel-image">
+                            <img src="14.png" alt="Telephone Don'ts" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                            <div class="image-placeholder" style="display: none;"><i class="fas fa-phone-slash"></i><p>📸 Add your "Telephone Don'ts" image here</p></div>
+                        </div>
+                        <div class="tel-list"><ul><li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Eat or chew gum while on a call</li><li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Put callers on hold without asking</li><li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Transfer calls without explaining</li><li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Interrupt the caller</li><li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Use speakerphone without permission</li><li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Forget to return messages</li></ul></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SURVIVAL TASK / OFFICE SURVIVAL CHALLENGE ========== -->
+            <div class="survival-task" data-aos="fade-up" data-aos-delay="300">
+                <div class="survival-header">
+                    <div class="survival-icon"><i class="fas fa-people-arrows"></i></div>
+                    <h3 class="survival-title">🏢 The Office Survival Challenge</h3>
+                </div>
+                <p class="mb-3"><strong>Activity organized by:</strong> Ms. Ishara Raviharee Weerasinghe</p>
+                
+                <div class="survival-scenario">
+                    <h5><i class="fas fa-fire me-2" style="color: #4158D0;"></i>Scenario</h5>
+                    <p>Your team is a department in a corporate office building on the 12th floor. Suddenly, a massive blackout and system failure occur, and you're told to evacuate immediately. The elevators aren't working, and there's a potential fire risk.</p>
+                    <p class="mb-0">You only have <strong>15 minutes</strong> to gather <strong>7 items</strong> from your department and head down safely while maintaining communication with your head office and clients using professional skills.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h5><i class="fas fa-box-open me-2" style="color: #4158D0;"></i>Available Items (Choose 7)</h5>
+                        <div class="item-grid">
+                            <span class="item-badge">📱 Laptop with client database</span>
+                            <span class="item-badge">🩹 Company first aid kit</span>
+                            <span class="item-badge">📄 Important contract documents</span>
+                            <span class="item-badge">📞 Desk phone</span>
+                            <span class="item-badge">🔦 Flashlight</span>
+                            <span class="item-badge">🧯 Fire extinguisher</span>
+                            <span class="item-badge">💾 External hard drive with reports</span>
+                            <span class="item-badge">🍪 Office snacks</span>
+                            <span class="item-badge">🪪 Employee ID cards</span>
+                            <span class="item-badge">💧 Water bottles</span>
+                            <span class="item-badge">🔑 Office keys</span>
+                            <span class="item-badge">✏️ Whiteboard markers</span>
+                            <span class="item-badge">📚 HR policy manual</span>
+                            <span class="item-badge">🖥️ Backup server</span>
+                            <span class="item-badge">🎁 Client gift hamper</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h5><i class="fas fa-check-circle me-2" style="color: #10b981;"></i>Our Selected Items & Justification</h5>
+                        <ul class="selected-items-list">
+                            <li><span class="item-name">💻 Laptop with client database</span><span class="item-reason">— Needed to access client details and continue communication with head office.</span></li>
+                            <li><span class="item-name">🩹 Company First Aid kit</span><span class="item-reason">— Important for treating injuries during the emergency and keeping staff safe.</span></li>
+                            <li><span class="item-name">📄 Important Contract documents</span><span class="item-reason">— Protect critical legal and business reports that may be hard to replace.</span></li>
+                            <li><span class="item-name">🔦 Flashlight</span><span class="item-reason">— Helps the team see clearly during the blackout and move safely.</span></li>
+                            <li><span class="item-name">🧯 Fire extinguisher</span><span class="item-reason">— Useful because there is a possible fire risk, supports immediate safety.</span></li>
+                            <li><span class="item-name">💾 External hard drive with reports</span><span class="item-reason">— Save important company reports and backup information in case of system failure.</span></li>
+                            <li><span class="item-name">🪪 Employee ID cards</span><span class="item-reason">— Help identify staff members and may be needed for security or access after evacuation.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+              
+
+                <!-- Photo Gallery - 3 Images -->
+                <div class="mt-4">
+                    <h5><i class="fas fa-camera me-2" style="color: #FF8C42;"></i>Activity Moments</h5>
+                    <div class="photo-gallery">
+                        <div class="activity-photo">
+                            <img src="16.jpeg" alt="Group discussion during survival task" onerror="this.parentElement.innerHTML='<div class=photo-placeholder><i class=\'fas fa-users\'></i><p>📸 Add Photo 1</p><small>Group discussion</small></div>'">
+                           
+                        </div>
+                        <div class="activity-photo">
+                            <img src="17.jpeg" alt="Team selecting items" onerror="this.parentElement.innerHTML='<div class=photo-placeholder><i class=\'fas fa-clipboard-list\'></i><p>📸 Add Photo 2</p><small>Selecting items</small></div>'">
+                            
+                        </div>
+                        <div class="activity-photo">
+                            <img src="18.jpeg" alt="Team presenting their choices" onerror="this.parentElement.innerHTML='<div class=photo-placeholder><i class=\'fas fa-presentation\'></i><p>📸 Add Photo 3</p><small>Presentation</small></div>'">
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="mt-3 p-3 rounded-4" style="background: rgba(65,88,208,0.08); border-radius: 20px;">
+                    <h6><i class="fas fa-graduation-cap me-2" style="color: #4158D0;"></i>Skills Practiced</h6>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <span class="badge" style="background: #4158D0;">Prioritization</span>
+                        <span class="badge" style="background: #C850C0;">Justification of Decisions</span>
+                        <span class="badge" style="background: #FF8C42;">Group Communication</span>
+                        <span class="badge" style="background: #10b981;">Leadership & Role Distribution</span>
+                        <span class="badge" style="background: #1a2639;">Professional Reasoning</span>
+                    </div>
+                </div>
+            </div>
+
+           
+
+            <!-- Reflection -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h2 class="section-title">My Reflection</h2>
+                <div class="reflection-box">
+                    <p style="font-size: 1.1rem;">"This lecture opened my eyes to how much small details matter in professional communication. I used to think emails were just quick messages — but now I understand that every email represents my personal brand. The phone etiquette rules about smiling while speaking and asking before putting someone on hold seem simple, but they make a huge difference in how customers feel."</p>
+                    <p class="mt-3"><i class="fas fa-check-circle me-2"></i> I now feel confident writing professional emails and handling phone calls with courtesy and clarity.</p>
+                </div>
+                <div class="row mt-4 g-4">
+                    <div class="col-md-6"><div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(65,88,208,0.08), rgba(65,88,208,0.03));"><h5><i class="fas fa-book-open me-2" style="color: #4158D0;"></i> What I Learned:</h5><ul><li>Always include a subject line</li><li>Proofread before sending any email</li><li>Smile when answering the phone</li><li>Ask before putting callers on hold</li><li>Never eat or chew gum on calls</li></ul></div></div>
+                    <div class="col-md-6"><div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(200,80,192,0.08), rgba(200,80,192,0.03));"><h5><i class="fas fa-rocket me-2" style="color: #C850C0;"></i> How I'll Apply:</h5><ul><li>Create a professional email signature</li><li>Keep a notepad by my phone for messages</li><li>Practice active listening on every call</li><li>Always thank callers before hanging up</li><li>Review emails twice before sending</li></ul></div></div>
+                </div>
+                <div class="text-center mt-4"><span class="badge" style="background: linear-gradient(135deg, #4158D0, #C850C0); color: white; padding: 0.8rem 2rem; border-radius: 60px;"><i class="fas fa-star me-2"></i> Professional communication is a skill — and I'm ready to use it</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="module-nav">
+            <a href="Negotiation.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous: Negotiation Skills</a>
+            <a href="Dining.html" class="nav-btn next">Next: Dining Etiquette <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="mb-2">✨ ProfSkills</h3>
+                    <p style="opacity: 0.7;">Email & Telephone Etiquettes • Business Communication Mastery</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2026 Professional Skills Portfolio | SLIIT CITY UNI | HDIT</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50, easing: 'ease-out-cubic' });
+        window.addEventListener('scroll', function() { document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50); });
+    </script>
+</body>
+</html>

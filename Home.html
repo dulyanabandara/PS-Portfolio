@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ProfSkills | SLIIT CITY UNI — Professional Portfolio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* ========= UNIFIED BACKGROUND - SEAMLESS BLEND ========= */
+        .unified-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(145deg, #f0f4fc 0%, #e8eefa 40%, #e0e8f5 100%);
+        }
+
+        .unified-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(65, 88, 208, 0.06), transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(200, 80, 192, 0.05), transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(255, 140, 66, 0.04), transparent 50%);
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-soft1 { width: 500px; height: 500px; background: #4158D0; top: -150px; left: -100px; animation: floatSoft 22s infinite alternate; }
+        .orb-soft2 { width: 450px; height: 450px; background: #C850C0; bottom: -120px; right: -80px; animation: floatSoft 24s infinite alternate reverse; }
+        .orb-soft3 { width: 350px; height: 350px; background: #FF8C42; top: 45%; left: 65%; animation: floatSoft 19s infinite alternate; }
+
+        @keyframes floatSoft {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -25px) scale(1.08); }
+        }
+
+        /* ========= ROUNDED PROFESSIONAL NAVBAR (FLOATING STYLE) ========= */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 60px !important;
+            padding: 0.7rem 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(65, 88, 208, 0.12);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            top: 12px;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #2b3bb3, #b13e9e, #e56b2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b !important;
+            margin: 0 0.2rem;
+            padding: 0.55rem 1.2rem !important;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(65, 88, 208, 0.1);
+            color: #4158D0 !important;
+        }
+
+        /* PROFESSIONAL DROPDOWN - ROUNDED */
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            border-radius: 28px;
+            padding: 0.7rem 0.5rem;
+            min-width: 310px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            margin-top: 12px;
+        }
+
+        .dropdown-item {
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dropdown-item i {
+            width: 28px;
+            font-size: 1rem;
+            color: #4158D0;
+        }
+
+        .dropdown-item:hover {
+            background: #f0f3ff;
+            transform: translateX(5px);
+            color: #1e2a5c;
+        }
+
+        .dropdown-item:hover i {
+            color: #C850C0;
+        }
+
+        .dropdown-divider {
+            margin: 0.5rem 0.8rem;
+            border-color: #eef2ff;
+        }
+
+        /* ========= HERO SECTION ========= */
+        .hero-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 3rem;
+            position: relative;
+        }
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            padding: 0.45rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.8rem;
+            color: #2d3a5e;
+        }
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-text {
+            color: #475569;
+            font-size: 1.05rem;
+            max-width: 520px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(105deg, #4158D0, #aa2e9e);
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px -8px rgba(65, 88, 208, 0.3);
+        }
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px -12px rgba(65, 88, 208, 0.4);
+        }
+        
+        /* Hero Visual Card */
+        .hero-visual-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+        .skill-badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+        .skill-badge {
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #4158D0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        /* ========= SECTION TITLES ========= */
+        .section-title-wrapper {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-subtitle {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.1), rgba(200, 80, 192, 0.08));
+            padding: 0.4rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #4158D0;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+        .title-gradient {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ========= MODULE CARDS ========= */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+        .module-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.06);
+        }
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4158D0, #C850C0, #FF8C42);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s;
+        }
+        .module-card:hover {
+            transform: translateY(-12px);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 35px 45px -18px rgba(65, 88, 208, 0.25);
+            border-color: rgba(65, 88, 208, 0.2);
+        }
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        .module-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.6));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #4158D0;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .module-card:hover .module-icon {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            color: white;
+            transform: scale(1.05);
+        }
+        .status-badge {
+            padding: 0.35rem 1.1rem;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .status-completed { background: #dff9e6; color: #0f6e3f; }
+        .status-pending { background: #fff0e0; color: #c2410c; }
+        .status-upcoming { background: #eef2ff; color: #334155; }
+        .module-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.3rem; }
+        .module-code { font-size: 0.75rem; color: #5b6e8c; margin-bottom: 0.8rem; font-weight: 500; }
+        .module-desc { color: #334155; font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.55; }
+        .progress { height: 7px; background: #e2e8f0; border-radius: 20px; }
+        .progress-bar { background: linear-gradient(90deg, #4158D0, #C850C0); border-radius: 20px; }
+        .progress-text { display: flex; justify-content: space-between; margin-top: 0.6rem; font-size: 0.75rem; font-weight: 500; color: #5b6e8c; }
+
+        /* ========= FOOTER ========= */
+        .footer-modern {
+            background: linear-gradient(105deg, #0f172a, #1e293b);
+            border-radius: 48px 48px 0 0;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+            color: #eef2ff;
+        }
+        .footer-logo { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #fff, #cbd5e1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .footer-link { color: rgba(255,255,255,0.7); text-decoration: none; transition: 0.2s; display: inline-block; margin-bottom: 0.5rem; }
+        .footer-link:hover { color: white; transform: translateX(5px); }
+        .social-icon { background: rgba(255,255,255,0.08); border-radius: 18px; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; margin-right: 0.5rem; color: white; }
+        .social-icon:hover { background: linear-gradient(135deg, #4158D0, #C850C0); transform: translateY(-4px); }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.6rem; }
+            .section-title { font-size: 2rem; }
+            .module-grid { gap: 1.2rem; }
+            .navbar { width: 94%; padding: 0.5rem 1.2rem; border-radius: 40px !important; }
+            .navbar-brand { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="unified-bg"></div>
+<div class="ambient-orb orb-soft1"></div>
+<div class="ambient-orb orb-soft2"></div>
+<div class="ambient-orb orb-soft3"></div>
+
+<!-- Loader -->
+<div id="loader" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#f0f4fc; z-index:9999; display:flex; align-items:center; justify-content:center; transition:0.5s;">
+    <div style="width:48px; height:48px; border-radius:40px; background:linear-gradient(135deg,#4158D0,#C850C0); animation:pulseScale 0.8s infinite alternate;"></div>
+</div>
+
+<!-- ROUNDED PROFESSIONAL NAVBAR - FLOATING STYLE -->
+   
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="Home.html">✨ ProfSkills</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Home.html">🏠 Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            📚 All Modules
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="Intro.html"><i class="fas fa-user-graduate"></i> Employability Skills</a></li>
+                            <li><a class="dropdown-item" href="cv.html"><i class="fas fa-file-alt"></i> CV & Cover Letters</a></li>
+                            <li><a class="dropdown-item" href="InterviewSkills.html"><i class="fas fa-users"></i> Interview Skills</a></li>
+                            <li><a class="dropdown-item" href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Writing</a></li>
+                            <li><a class="dropdown-item" href="Negotiation.html"><i class="fas fa-handshake"></i> Negotiation Skills</a></li>
+                         
+                            <li><a class="dropdown-item" href="Emotional.html"><i class="fas fa-heart"></i> Emotional Intelligence</a></li>
+                            <li><a class="dropdown-item" href="Telephone.html"><i class="fas fa-envelope"></i> Email & Telephone Etiquette</a></li>
+                            <li><a class="dropdown-item" href="Dining.html"><i class="fas fa-utensils"></i> Dining & Grooming</a></li>
+                            <li><a class="dropdown-item" href="CodeOfEthics.html"><i class="fas fa-shield-alt"></i> Code of Ethics IT</a></li>
+                            
+                            <li><a class="dropdown-item" href="Project.html"><i class="fas fa-users-cog"></i> Our Project</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="hero-badge"><i class="fas fa-bolt"></i> SLIIT CITY UNI • HDIT</div>
+                <h1 class="hero-title">Shape Your <span class="hero-gradient-text">Professional Future</span> With Confidence</h1>
+                <p class="hero-text">A curated portfolio of 11 modern modules designed to build career resilience, leadership finesse, and technical professionalism for IT leaders.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#modules" class="btn btn-primary-custom"><i class="fas fa-graduation-cap me-2"></i>Begin Journey</a>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="hero-visual-card">
+                    <i class="fas fa-rocket" style="font-size: 2.5rem; background: linear-gradient(135deg,#4158D0,#C850C0,#FF8C42); -webkit-background-clip: text; background-clip: text; color: transparent;"></i>
+                    <h4 class="fw-bold mt-2">11 Career-Focused Modules</h4>
+                    <p class="text-secondary">Interactive professional development for software engineers & IT leaders</p>
+                    <div class="skill-badge-grid">
+                        <span class="skill-badge">Leadership</span>
+                        <span class="skill-badge">Communication</span>
+                        <span class="skill-badge">EQ</span>
+                        <span class="skill-badge">Negotiation</span>
+                        <span class="skill-badge">Ethics</span>
+                        <span class="skill-badge">Research</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MODULES SECTION -->
+<section id="modules" class="py-5">
+    <div class="container">
+        <div class="section-title-wrapper" data-aos="fade-up">
+            <div class="section-subtitle"><i class="fas fa-cubes me-2"></i>Curriculum Roadmap</div>
+            <h2 class="section-title">My <span class="title-gradient">Professional Growth</span> Arc</h2>
+            <p style="color: #5b6e8c; max-width: 600px; margin: 0 auto;">Each milestone blends theory, practice, and real-world readiness.</p>
+        </div>
+        
+        <div class="module-grid">
+            <!-- 1. Employability Skills -->
+            <div class="module-card" onclick="location.href='Intro.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Employability Skills</h3><div class="module-code">Foundation • Professional Skills</div>
+                <p class="module-desc">Workplace classification, values, beliefs, attitudes, character development, and job readiness.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 2. CV Writing -->
+            <div class="module-card" onclick="location.href='cv.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">CV Writing</h3><div class="module-code">Professional Documentation</div>
+                <p class="module-desc">CV structure, formatting, essential components, tailoring for job applications.</p>
+               <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 3. Interview Skills -->
+            <div class="module-card" onclick="location.href='InterviewSkills.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Interview Skills</h3><div class="module-code">STAR Method • Body Language</div>
+                <p class="module-desc">Interview preparation, body language, common questions, STAR method, mock interviews.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 4. Portfolio Writing -->
+            <div class="module-card" onclick="location.href='portfolio.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Portfolio Writing</h3><div class="module-code">Showcase • Reflective</div>
+                <p class="module-desc">Personal branding, organizing achievements, reflective writing & digital portfolio.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 5. Emotional Intelligence -->
+            <div class="module-card" onclick="location.href='Emotional.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Emotional Intelligence</h3><div class="module-code">EQ • Empathy</div>
+                <p class="module-desc">Self-regulation, motivation, empathy, social skills, and relationship management.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 6. Negotiation Skills -->
+            <div class="module-card" onclick="location.href='Negotiation.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Negotiation Skills</h3><div class="module-code">BATNA • Strategy</div>
+                <p class="module-desc">Conflict resolution, principled negotiation & professional communication.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 7. Email & Telephone Etiquettes -->
+            <div class="module-card" onclick="location.href='Telephone.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Email & Telephone Etiquettes</h3><div class="module-code">Business Writing</div>
+                <p class="module-desc">Professional email writing, telephone manners, active listening, and effective correspondence.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 8. Dining Etiquettes -->
+            <div class="module-card" onclick="location.href='Dining.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Dining Etiquettes</h3><div class="module-code">Social Grace</div>
+                <p class="module-desc">Table manners, formal dining, cultural awareness & napkin protocols.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 9. Grooming Etiquettes -->
+            <div class="module-card" onclick="location.href='Grooming.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Grooming Etiquettes</h3><div class="module-code">Professional Image</div>
+                <p class="module-desc">Dress codes, personal hygiene & first impression impact.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 10. Code of Ethics IT -->
+            <div class="module-card" onclick="location.href='CodeOfEthics.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Code of Ethics IT</h3><div class="module-code">Legal Standards</div>
+                <p class="module-desc">Data privacy, cybersecurity, intellectual property & responsibility.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            <!-- 11. Our Project -->
+            <div class="module-card" onclick="location.href='Project.html'">
+                <div class="card-header"><div class="module-icon"><i class="fas fa-user-graduate"></i></div><span class="status-badge status-completed"><i class="fas fa-check-circle me-1"></i>Completed</span></div>
+                <h3 class="module-title">Our Project</h3><div class="module-code">Team Collaboration</div>
+                <p class="module-desc">Practical implementation, decision making, project workflow.</p>
+                <div class="progress-wrapper"><div class="progress"><div class="progress-bar" style="width:100%"></div></div><div class="progress-text"><span>Completed</span><span>100%</span></div></div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-modern">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4">
+                <div class="footer-logo">✨ ProfSkills</div>
+                <p style="color: rgba(255,255,255,0.7);">Professional skills portfolio for Higher Diploma in Computer Science and Software Engineering at SLIIT CITY UNI.</p>
+                <div class="mt-4">
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 offset-lg-1">
+                <h5 style="color: white; margin-bottom: 1.5rem;">Quick Links</h5>
+                <ul style="list-style: none; padding: 0;"><li><a href="#home" class="footer-link">Home</a></li><li><a href="#modules" class="footer-link">Modules</a></li><li><a href="#" class="footer-link">Journey</a></li></ul>
+            </div>
+            <div class="col-lg-3">
+                <h5 style="color: white; margin-bottom: 1.5rem;">Module Info</h5>
+                <ul style="list-style: none; padding: 0;"><li class="footer-link"><i class="fas fa-code me-2"></i> IT1215</li><li class="footer-link"><i class="fas fa-calendar me-2"></i> Year 2</li><li class="footer-link"><i class="fas fa-clock me-2"></i> Semester 2</li><li class="footer-link"><i class="fas fa-award me-2"></i> 2 Credits</li></ul>
+            </div>
+        </div>
+        <div class="text-center mt-5 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1);"><p class="mb-0" style="color: rgba(255,255,255,0.5);">© 2026 Professional Skills Portfolio | SLIIT CITY UNI | HDIT</p></div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true, offset: 30 });
+    window.addEventListener('load', () => { setTimeout(() => { const ld = document.getElementById('loader'); if(ld) ld.style.opacity = '0'; setTimeout(() => { if(ld) ld.style.display = 'none'; }, 400); }, 400); });
+    window.addEventListener('scroll', () => { const nav = document.getElementById('mainNav'); if(window.scrollY > 30) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+</script>
+</body>
+</html>

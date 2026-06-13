@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Portfolio Writing | ProfSkills</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Unified Background */
+        .unified-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(145deg, #f0f4fc 0%, #e8eefa 40%, #e0e8f5 100%);
+        }
+
+        .unified-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(65, 88, 208, 0.06), transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(200, 80, 192, 0.05), transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(255, 140, 66, 0.04), transparent 50%);
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-soft1 { width: 500px; height: 500px; background: #4158D0; top: -150px; left: -100px; animation: floatSoft 22s infinite alternate; }
+        .orb-soft2 { width: 450px; height: 450px; background: #C850C0; bottom: -120px; right: -80px; animation: floatSoft 24s infinite alternate reverse; }
+        .orb-soft3 { width: 350px; height: 350px; background: #FF8C42; top: 45%; left: 65%; animation: floatSoft 19s infinite alternate; }
+
+        @keyframes floatSoft {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -25px) scale(1.08); }
+        }
+
+        /* ========= ROUNDED PROFESSIONAL NAVBAR ========= */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 60px !important;
+            padding: 0.7rem 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(65, 88, 208, 0.12);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            top: 12px;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #2b3bb3, #b13e9e, #e56b2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b !important;
+            margin: 0 0.2rem;
+            padding: 0.55rem 1.2rem !important;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(65, 88, 208, 0.1);
+            color: #4158D0 !important;
+        }
+
+        /* PROFESSIONAL DROPDOWN */
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            border-radius: 28px;
+            padding: 0.7rem 0.5rem;
+            min-width: 310px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            margin-top: 12px;
+        }
+
+        .dropdown-item {
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dropdown-item i {
+            width: 28px;
+            font-size: 1rem;
+            color: #4158D0;
+        }
+
+        .dropdown-item:hover {
+            background: #f0f3ff;
+            transform: translateX(5px);
+            color: #1e2a5c;
+        }
+
+        .dropdown-item:hover i {
+            color: #C850C0;
+        }
+
+        .dropdown-divider {
+            margin: 0.5rem 0.8rem;
+            border-color: #eef2ff;
+        }
+
+        /* Module Header */
+        .module-header {
+            padding: 8rem 0 3rem;
+            position: relative;
+        }
+
+        .module-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2d3a5e;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px -10px rgba(65, 88, 208, 0.2);
+        }
+
+        .module-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Definition Hero with Image */
+        .definition-hero {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.08), rgba(200, 80, 192, 0.06));
+            border-radius: 48px;
+            padding: 2.8rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .definition-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px -20px rgba(65, 88, 208, 0.3);
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .hero-image-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px -18px rgba(65, 88, 208, 0.3);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-container:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+        .definition-text {
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: #2d3a5e;
+        }
+
+        .definition-highlight {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Content Cards */
+        .content-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.4s;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px -20px rgba(65, 88, 208, 0.2);
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 30px 60px -20px rgba(65, 88, 208, 0.3);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.6));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #4158D0;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Portfolio Types Grid */
+        .portfolio-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .type-card {
+            background: white;
+            border-radius: 25px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 15px 30px -15px rgba(65, 88, 208, 0.2);
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .type-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(65,88,208,0.1), rgba(200,80,192,0.1));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #4158D0;
+            margin: 0 auto 1rem;
+        }
+
+        /* Steps Grid */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .step-item {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .step-item:hover {
+            transform: translateX(8px);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Platform Cards */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .platform-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            color: white;
+        }
+
+        .platform-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #4158D0;
+        }
+
+        .platform-card:hover i {
+            color: white;
+        }
+
+        /* Activity Card */
+        .activity-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #4158D0;
+            transition: all 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 30px -15px rgba(65, 88, 208, 0.3);
+        }
+
+        /* Stats Dashboard */
+        .stat-dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-dash-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 1.8rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+        }
+
+        .stat-dash-item:hover {
+            transform: translateY(-5px);
+            background: white;
+        }
+
+        .stat-dash-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Highlighted Learning Section */
+        .highlight-learning {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.12), rgba(200, 80, 192, 0.1));
+            border-radius: 40px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            border-left: 6px solid #4158D0;
+            transition: all 0.3s;
+        }
+        .highlight-learning:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.18), rgba(200, 80, 192, 0.14));
+        }
+        .learning-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-right: 1rem;
+        }
+        .learning-bullet {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+        .learning-bullet i {
+            color: #10b981;
+            font-size: 1rem;
+        }
+
+        /* Reflection Box */
+        .reflection-box {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            border-radius: 40px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reflection-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+        }
+
+        /* Navigation */
+        .module-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 4rem 0;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: #2d3a5e;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            color: white;
+            transform: translateX(-8px);
+            border-color: transparent;
+        }
+
+        .nav-btn.next:hover {
+            transform: translateX(8px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 5rem;
+            border-radius: 60px 60px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .module-title { font-size: 2.5rem; }
+            .stat-dashboard { grid-template-columns: repeat(2, 1fr); }
+            .navbar { width: 94%; padding: 0.5rem 1.2rem; border-radius: 40px !important; }
+            .navbar-brand { font-size: 1.3rem; }
+            .definition-hero { padding: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="unified-bg"></div>
+    <div class="ambient-orb orb-soft1"></div>
+    <div class="ambient-orb orb-soft2"></div>
+    <div class="ambient-orb orb-soft3"></div>
+
+    <!-- ROUNDED PROFESSIONAL NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="Home.html">✨ ProfSkills</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Home.html">🏠 Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">📚 All Modules</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="Intro.html"><i class="fas fa-user-graduate"></i> Employability Skills</a></li>
+                            <li><a class="dropdown-item" href="cv.html"><i class="fas fa-file-alt"></i> CV & Cover Letters</a></li>
+                            <li><a class="dropdown-item" href="InterviewSkills.html"><i class="fas fa-users"></i> Interview Skills</a></li>
+                            <li><a class="dropdown-item" href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Writing</a></li>
+                            <li><a class="dropdown-item" href="Emotional.html"><i class="fas fa-heart"></i> Emotional Intelligence</a></li>
+                            <li><a class="dropdown-item" href="Negotiation.html"><i class="fas fa-handshake"></i> Negotiation Skills</a></li>
+                            <li><a class="dropdown-item" href="Telephone.html"><i class="fas fa-envelope"></i> Email & Telephone Etiquette</a></li>
+                            <li><a class="dropdown-item" href="Dining.html"><i class="fas fa-utensils"></i> Dining Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="Grooming.html"><i class="fas fa-user-check"></i> Grooming Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="CodeOfEthics.html"><i class="fas fa-shield-alt"></i> Code of Ethics IT</a></li>
+                            <li><a class="dropdown-item" href="Project.html"><i class="fas fa-users-cog"></i> Our Project</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="module-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center" data-aos="fade-up">
+                    <div class="module-badge" style="margin: 0 auto 2rem auto;">
+                        <i class="fas fa-folder-open"></i>
+                        <span>MODULE 4 • PORTFOLIO WRITING</span>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h1 class="module-title">The Art of <span class="gradient-text">Portfolio Building</span></h1>
+                    <p style="font-size: 1.2rem; color: #4a5b7a; max-width: 700px; margin: 0 auto;">Showcasing your journey, skills, and growth through a curated collection of your best work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <!-- Definition Hero Section with Beautiful Image -->
+            <div class="definition-hero" data-aos="fade-up">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 text-center">
+                        <div class="hero-image-container">
+                            <img src="pic8.png" 
+                                 alt="Professional Portfolio Building" 
+                                 class="hero-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="definition-text">
+                            <p><span class="definition-highlight">A portfolio</span> is more than just a collection of documents — it's a curated narrative of your professional journey. It showcases your best work, demonstrates your growth, and tells employers who you are and what you're capable of achieving.</p>
+                            <p class="mt-3">Whether digital or physical, a well-crafted portfolio serves as <span class="definition-highlight">tangible evidence of your competence</span> and a powerful tool for career advancement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Portfolios Matter -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="card-icon"><i class="fas fa-question-circle"></i></div>
+                <h2 class="section-title">Why Create a Portfolio?</h2>
+                
+                <div class="stat-dashboard">
+                    <div class="stat-dash-item"><div class="stat-dash-number">80%</div><p class="mb-0"><strong>Employers Prefer</strong></p><small class="text-muted">Candidates with portfolios</small></div>
+                    <div class="stat-dash-item"><div class="stat-dash-number">3x</div><p class="mb-0"><strong>More Interviews</strong></p><small class="text-muted">With a strong portfolio</small></div>
+                    <div class="stat-dash-item"><div class="stat-dash-number">24/7</div><p class="mb-0"><strong>Showcase</strong></p><small class="text-muted">Your work always visible</small></div>
+                    <div class="stat-dash-item"><div class="stat-dash-number">100%</div><p class="mb-0"><strong>Control</strong></p><small class="text-muted">Over your narrative</small></div>
+                </div>
+            </div>
+
+            <!-- Types of Portfolios -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                <h2 class="section-title">4 Types of Portfolios</h2>
+                <p>Different goals call for different portfolio approaches. Here's what I learned about each type:</p>
+                
+                <div class="portfolio-types">
+                    <div class="type-card"><div class="type-icon"><i class="fas fa-user"></i></div><h5>Personal Portfolio</h5><p class="small text-muted">Creative work, personal projects, artistic expression — shows your unique style and abilities.</p></div>
+                    <div class="type-card"><div class="type-icon"><i class="fas fa-briefcase"></i></div><h5>Career/Dossier</h5><p class="small text-muted">Resume, cover letters, references — for job applications and promotions.</p></div>
+                    <div class="type-card"><div class="type-icon"><i class="fas fa-building"></i></div><h5>Employment</h5><p class="small text-muted">Work samples, evaluations, certificates — demonstrates workplace value.</p></div>
+                    <div class="type-card"><div class="type-icon"><i class="fas fa-graduation-cap"></i></div><h5>Assessment</h5><p class="small text-muted">Learning progress, assignments, reflections — shows academic growth.</p></div>
+                </div>
+            </div>
+
+            <!-- Uses of a Portfolio -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-icon"><i class="fas fa-chalkboard-user"></i></div>
+                <h2 class="section-title">Where Portfolios Make an Impact</h2>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3"><div class="step-item"><div class="step-number"><i class="fas fa-briefcase"></i></div><strong>Job Applications</strong></div></div>
+                    <div class="col-md-6 mb-3"><div class="step-item"><div class="step-number"><i class="fas fa-chart-line"></i></div><strong>Career Advancement</strong></div></div>
+                    <div class="col-md-6 mb-3"><div class="step-item"><div class="step-number"><i class="fas fa-laptop-code"></i></div><strong>Creative Industries</strong></div></div>
+                    <div class="col-md-6 mb-3"><div class="step-item"><div class="step-number"><i class="fas fa-school"></i></div><strong>Educational Admissions</strong></div></div>
+                    <div class="col-md-6 mb-3"><div class="step-item"><div class="step-number"><i class="fas fa-chalkboard"></i></div><strong>Teaching & Education</strong></div></div>
+                    <div class="col-md-6 mb-3"><div class="step-item"><div class="step-number"><i class="fas fa-handshake"></i></div><strong>Freelancing & Consulting</strong></div></div>
+                </div>
+            </div>
+
+            <!-- How to Build a Portfolio -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fas fa-compass"></i></div>
+                <h2 class="section-title">My Portfolio Building Process</h2>
+                <p>Here's the step-by-step approach I learned to create an effective portfolio:</p>
+                
+                <div class="steps-grid">
+                    <div class="step-item"><div class="step-number">1</div><span>Define your purpose — why are you creating this?</span></div>
+                    <div class="step-item"><div class="step-number">2</div><span>Identify your audience — who will see this?</span></div>
+                    <div class="step-item"><div class="step-number">3</div><span>Choose your format — digital or physical?</span></div>
+                    <div class="step-item"><div class="step-number">4</div><span>Collect your best work — quality over quantity</span></div>
+                    <div class="step-item"><div class="step-number">5</div><span>Organize logically — clear sections & headings</span></div>
+                    <div class="step-item"><div class="step-number">6</div><span>Provide context — explain each piece's significance</span></div>
+                    <div class="step-item"><div class="step-number">7</div><span>Add reflective statements — what you learned</span></div>
+                    <div class="step-item"><div class="step-number">8</div><span>Keep it professional — clean, organized, error-free</span></div>
+                </div>
+            </div>
+
+            <!-- What Makes a Great Portfolio -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-icon"><i class="fas fa-star"></i></div>
+                <h2 class="section-title">What Makes a Portfolio Stand Out?</h2>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3"><div class="type-card" style="text-align: left;"><i class="fas fa-check-circle" style="color: #10b981; font-size: 1.5rem; margin-bottom: 1rem;"></i><h5>Clear Organization</h5><p class="small text-muted">Easy navigation with logical sections and headings.</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="type-card" style="text-align: left;"><i class="fas fa-check-circle" style="color: #10b981; font-size: 1.5rem; margin-bottom: 1rem;"></i><h5>Quality Selection</h5><p class="small text-muted">Your best and most representative work, not everything.</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="type-card" style="text-align: left;"><i class="fas fa-check-circle" style="color: #10b981; font-size: 1.5rem; margin-bottom: 1rem;"></i><h5>Reflective Context</h5><p class="small text-muted">Explanations of what each piece demonstrates.</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="type-card" style="text-align: left;"><i class="fas fa-check-circle" style="color: #10b981; font-size: 1.5rem; margin-bottom: 1rem;"></i><h5>Professional Appearance</h5><p class="small text-muted">Clean formatting, consistent style, error-free.</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="type-card" style="text-align: left;"><i class="fas fa-check-circle" style="color: #10b981; font-size: 1.5rem; margin-bottom: 1rem;"></i><h5>Regular Updates</h5><p class="small text-muted">Kept current with your latest achievements.</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="type-card" style="text-align: left;"><i class="fas fa-check-circle" style="color: #10b981; font-size: 1.5rem; margin-bottom: 1rem;"></i><h5>Audience Focus</h5><p class="small text-muted">Tailored to who will be viewing it.</p></div></div>
+                </div>
+            </div>
+
+            <!-- Platform Options -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-icon"><i class="fas fa-globe"></i></div>
+                <h2 class="section-title">Where to Build a Portfolio</h2>
+                <p>Digital platforms make portfolio creation accessible to everyone:</p>
+                
+                <div class="platforms-grid">
+                    <div class="platform-card"><i class="fab fa-linkedin"></i><h6>LinkedIn</h6></div>
+                    <div class="platform-card"><i class="fab fa-behance"></i><h6>Behance</h6></div>
+                    <div class="platform-card"><i class="fab fa-google"></i><h6>Google Sites</h6></div>
+                    <div class="platform-card"><i class="fab fa-wordpress"></i><h6>WordPress</h6></div>
+                    <div class="platform-card"><i class="fab fa-wix"></i><h6>Wix</h6></div>
+                    <div class="platform-card"><i class="fab fa-github"></i><h6>GitHub Pages</h6></div>
+                </div>
+            </div>
+
+           
+
+            <!-- Reflective Statement -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h2 class="section-title">My Reflective Statement</h2>
+                
+                <div class="reflection-box">
+                    <p style="font-size: 1.1rem;">"Creating this portfolio has been an eye-opening experience. I've learned that a portfolio isn't just a collection of work — it's a strategic tool that tells my professional story. I now understand the importance of selecting quality over quantity, providing context for each piece, and tailoring my portfolio to my audience."</p>
+                    <p class="mt-3"><i class="fas fa-check-circle me-2"></i> This portfolio journey has shown me how to showcase my growth authentically.</p>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(65,88,208,0.05), rgba(65,88,208,0.02));">
+                            <h5><i class="fas fa-gem me-2" style="color: #4158D0;"></i> Key Takeaways:</h5>
+                            <ul class="mb-0"><li>4 types: Personal, Career, Employment, Assessment</li><li>Digital portfolios offer easy updates</li><li>Reflective statements add depth</li><li>Quality always beats quantity</li><li>Understanding your audience is crucial</li></ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(200,80,192,0.05), rgba(200,80,192,0.02));">
+                            <h5><i class="fas fa-rocket me-2" style="color: #C850C0;"></i> My Next Steps:</h5>
+                            <ul class="mb-0"><li>Regularly update with new projects</li><li>Seek feedback from mentors</li><li>Tailor for each job application</li><li>Keep refining my narrative</li></ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <span class="badge" style="background: linear-gradient(135deg, #4158D0, #C850C0); color: white; padding: 0.8rem 2rem; border-radius: 60px;">
+                        <i class="fas fa-star me-2"></i> My portfolio is a living document of my professional journey
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="module-nav">
+            <a href="InterviewSkills.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous: Interview Skills</a>
+            <a href="Emotional.html" class="nav-btn next">Next: Emotional Intelligence <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="mb-2">✨ ProfSkills</h3>
+                    <p style="opacity: 0.7;">Module 5: Portfolio Writing • Showcasing Your Professional Journey</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2026 Professional Skills Portfolio | SLIIT CITY UNI | HDIT</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50, easing: 'ease-out-cubic' });
+        
+        window.addEventListener('scroll', function() { 
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50); 
+        });
+    </script>
+</body>
+</html>

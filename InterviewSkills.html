@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Interview Skills | ProfSkills</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Unified Background */
+        .unified-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(145deg, #f0f4fc 0%, #e8eefa 40%, #e0e8f5 100%);
+        }
+
+        .unified-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(65, 88, 208, 0.06), transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(200, 80, 192, 0.05), transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(255, 140, 66, 0.04), transparent 50%);
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-soft1 { width: 500px; height: 500px; background: #4158D0; top: -150px; left: -100px; animation: floatSoft 22s infinite alternate; }
+        .orb-soft2 { width: 450px; height: 450px; background: #C850C0; bottom: -120px; right: -80px; animation: floatSoft 24s infinite alternate reverse; }
+        .orb-soft3 { width: 350px; height: 350px; background: #FF8C42; top: 45%; left: 65%; animation: floatSoft 19s infinite alternate; }
+
+        @keyframes floatSoft {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -25px) scale(1.08); }
+        }
+
+        /* ========= ROUNDED PROFESSIONAL NAVBAR ========= */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 60px !important;
+            padding: 0.7rem 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(65, 88, 208, 0.12);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            top: 12px;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #2b3bb3, #b13e9e, #e56b2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b !important;
+            margin: 0 0.2rem;
+            padding: 0.55rem 1.2rem !important;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(65, 88, 208, 0.1);
+            color: #4158D0 !important;
+        }
+
+        /* PROFESSIONAL DROPDOWN */
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            border-radius: 28px;
+            padding: 0.7rem 0.5rem;
+            min-width: 310px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            margin-top: 12px;
+        }
+
+        .dropdown-item {
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dropdown-item i {
+            width: 28px;
+            font-size: 1rem;
+            color: #4158D0;
+        }
+
+        .dropdown-item:hover {
+            background: #f0f3ff;
+            transform: translateX(5px);
+            color: #1e2a5c;
+        }
+
+        .dropdown-item:hover i {
+            color: #C850C0;
+        }
+
+        .dropdown-divider {
+            margin: 0.5rem 0.8rem;
+            border-color: #eef2ff;
+        }
+
+        /* Module Header */
+        .module-header {
+            padding: 8rem 0 3rem;
+            position: relative;
+        }
+
+        .module-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2d3a5e;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px -10px rgba(65, 88, 208, 0.2);
+        }
+
+        .module-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Definition Hero with Image */
+        .definition-hero {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.08), rgba(200, 80, 192, 0.06));
+            border-radius: 48px;
+            padding: 2.8rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .definition-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px -20px rgba(65, 88, 208, 0.3);
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .hero-image-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px -18px rgba(65, 88, 208, 0.3);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-container:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+        .definition-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .definition-text {
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: #2d3a5e;
+        }
+
+        .definition-highlight {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Content Cards */
+        .content-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.4s;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px -20px rgba(65, 88, 208, 0.2);
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 30px 60px -20px rgba(65, 88, 208, 0.3);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.6));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #4158D0;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            padding: 2.5rem;
+            border-radius: 40px;
+            color: white;
+            margin: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 20px;
+            font-size: 10rem;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Percentage Rings */
+        .percentage-ring {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .ring-item {
+            text-align: center;
+        }
+
+        .ring {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .ring:hover { transform: scale(1.05); }
+        .ring-words { background: conic-gradient(#4158D0 0deg 25deg, #e8edf8 25deg 360deg); }
+        .ring-tone { background: conic-gradient(#C850C0 0deg 137deg, #e8edf8 137deg 360deg); }
+        .ring-body { background: conic-gradient(#FF8C42 0deg 198deg, #e8edf8 198deg 360deg); }
+
+        .ring-inner {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* STAR Grid */
+        .star-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .star-card {
+            background: white;
+            border-radius: 25px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 15px 30px -15px rgba(65, 88, 208, 0.2);
+        }
+
+        .star-card:hover { transform: translateY(-8px) scale(1.02); }
+        .star-letter {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        /* Comparison Grid */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .compare-success {
+            background: rgba(16, 185, 129, 0.08);
+            border-radius: 28px;
+            padding: 1.8rem;
+            border-left: 4px solid #10b981;
+        }
+        .compare-fail {
+            background: rgba(239, 68, 68, 0.05);
+            border-radius: 28px;
+            padding: 1.8rem;
+            border-left: 4px solid #ef4444;
+        }
+        .compare-list { list-style: none; padding: 0; }
+        .compare-list li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+
+        /* Tips Grid */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .tip-item {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+        .tip-item:hover { background: white; transform: translateX(8px); }
+        .tip-number {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Question Accordion */
+        .question-item {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(65, 88, 208, 0.1);
+        }
+        .question-header {
+            padding: 1.2rem 1.5rem;
+            background: rgba(65, 88, 208, 0.05);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .question-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: white;
+        }
+        .question-item.active .question-answer { padding: 1.5rem; max-height: 500px; }
+        .question-item.active .question-header i { transform: rotate(180deg); }
+
+        /* Do's and Don'ts */
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .do-card {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 2rem;
+            border-radius: 30px;
+            border-left: 5px solid #10b981;
+        }
+        .dont-card {
+            background: rgba(239, 68, 68, 0.1);
+            padding: 2rem;
+            border-radius: 30px;
+            border-left: 5px solid #ef4444;
+        }
+        .do-card ul, .dont-card ul { list-style: none; padding: 0; }
+        .do-card li, .dont-card li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+
+        /* Stat Dashboard */
+        .stat-dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-dash-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 1.8rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .stat-dash-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Reflection Box */
+        .reflection-box {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            border-radius: 40px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .reflection-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+        }
+
+        /* Navigation Buttons */
+        .module-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 4rem 0;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: #2d3a5e;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            color: white;
+            transform: translateX(-8px);
+            border-color: transparent;
+        }
+        .nav-btn.next:hover { transform: translateX(8px); }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 5rem;
+            border-radius: 60px 60px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .module-title { font-size: 2.5rem; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .stat-dashboard { grid-template-columns: repeat(2, 1fr); }
+            .star-grid { grid-template-columns: 1fr; }
+            .do-dont-grid { grid-template-columns: 1fr; }
+            .navbar { width: 94%; padding: 0.5rem 1.2rem; border-radius: 40px !important; }
+            .navbar-brand { font-size: 1.3rem; }
+            .definition-hero { padding: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="unified-bg"></div>
+    <div class="ambient-orb orb-soft1"></div>
+    <div class="ambient-orb orb-soft2"></div>
+    <div class="ambient-orb orb-soft3"></div>
+
+    <!-- ROUNDED PROFESSIONAL NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="Home.html">✨ ProfSkills</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Home.html">🏠 Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">📚 All Modules</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="Intro.html"><i class="fas fa-user-graduate"></i> Employability Skills</a></li>
+                            <li><a class="dropdown-item" href="cv.html"><i class="fas fa-file-alt"></i> CV & Cover Letters</a></li>
+                            <li><a class="dropdown-item" href="InterviewSkills.html"><i class="fas fa-users"></i> Interview Skills</a></li>
+                            <li><a class="dropdown-item" href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Writing</a></li>
+                            <li><a class="dropdown-item" href="Emotional.html"><i class="fas fa-heart"></i> Emotional Intelligence</a></li>
+                            <li><a class="dropdown-item" href="Negotiation.html"><i class="fas fa-handshake"></i> Negotiation Skills</a></li>
+                       
+                            <li><a class="dropdown-item" href="Telephone.html"><i class="fas fa-envelope"></i> Email & Telephone Etiquette</a></li>
+                            <li><a class="dropdown-item" href="Dining.html"><i class="fas fa-utensils"></i> Dining Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="Grooming.html"><i class="fas fa-user-check"></i> Grooming Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="CodeOfEthics.html"><i class="fas fa-shield-alt"></i> Code of Ethics IT</a></li>
+               
+                            <li><a class="dropdown-item" href="Project.html"><i class="fas fa-users-cog"></i> Our Project</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="module-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center" data-aos="fade-up">
+                    <div class="module-badge" style="margin: 0 auto 2rem auto; display: inline-flex;">
+                        <i class="fas fa-users"></i>
+                        <span>MODULE 3 • INTERVIEWS</span>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h1 class="module-title">Interview <span class="gradient-text">Skills</span></h1>
+                    <p style="font-size: 1.2rem; color: #4a5b7a; max-width: 700px; margin: 0 auto;">Mastering the art of job interviews — from preparation to follow-up, communication to confidence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="content" class="content-section">
+        <div class="container">
+            <!-- Definition Hero Section with Beautiful Image -->
+            <div class="definition-hero" data-aos="fade-up">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 text-center">
+                        <div class="hero-image-container">
+                            <img src="pic7.png" 
+                                 alt="Job Interview Success" 
+                                 class="hero-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                    
+                        <div class="definition-text">
+                            <p><span class="definition-highlight">A job interview</span> is a formal conversation between a job applicant and a representative of an organization, designed to assess the candidate's suitability for a specific role. It serves as a two-way evaluation where employers seek to understand your competencies, skills, and cultural fit, while you evaluate the organization's values, team dynamics, and growth opportunities.</p>
+                            <p class="mt-3">The interview process goes beyond simple Q&A — it's a strategic dialogue where <span class="definition-highlight">93% of communication is non-verbal</span>, and first impressions are formed within the first 30 seconds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="quote-box">
+                    <p class="quote-text">"Job interviews are scary, even when you've prepared thoroughly. But when you are prepared, you can harness the adrenaline to work for you so that you put your best foot forward and get the job you want."</p>
+                    <p class="quote-author">— Locker & Kaczmarek, Business Communication (2007)</p>
+                </div>
+            </div>
+
+            <!-- The 93% Rule -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+                <h2 class="section-title">The Science of First Impressions</h2>
+                <p>Research in communication psychology reveals that interviewers form lasting impressions within the first 30 seconds — and what you say accounts for only a fraction of that judgment.</p>
+                
+                <div class="percentage-ring">
+                    <div class="ring-item"><div class="ring ring-words"><div class="ring-inner">7%</div></div><p><strong>Words</strong><br><span class="text-muted">What you say</span></p></div>
+                    <div class="ring-item"><div class="ring ring-tone"><div class="ring-inner">38%</div></div><p><strong>Tone of Voice</strong><br><span class="text-muted">How you say it</span></p></div>
+                    <div class="ring-item"><div class="ring ring-body"><div class="ring-inner">55%</div></div><p><strong>Body Language</strong><br><span class="text-muted">Presence & posture</span></p></div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <span class="badge" style="background: linear-gradient(135deg, #4158D0, #C850C0); padding: 0.7rem 1.8rem; font-size: 0.9rem;">
+                        <i class="fas fa-chart-line me-2"></i>93% of face-to-face communication is non-verbal
+                    </span>
+                </div>
+            </div>
+
+            <!-- STAR Method -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-icon"><i class="fas fa-star"></i></div>
+                <h2 class="section-title">The STAR Method</h2>
+                <p>A structured framework that transforms ordinary experiences into compelling evidence of your capabilities — used by top companies worldwide.</p>
+                
+                <div class="star-grid">
+                    <div class="star-card"><div class="star-letter">S</div><h5>Situation</h5><p class="small text-muted">Set the context — when and where did this happen?</p></div>
+                    <div class="star-card"><div class="star-letter">T</div><h5>Task</h5><p class="small text-muted">What was your specific responsibility or challenge?</p></div>
+                    <div class="star-card"><div class="star-letter">A</div><h5>Action</h5><p class="small text-muted">What steps did you take to address the challenge?</p></div>
+                    <div class="star-card"><div class="star-letter">R</div><h5>Result</h5><p class="small text-muted">What was the measurable outcome you achieved?</p></div>
+                </div>
+            </div>
+
+            <!-- Successful vs Unsuccessful -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h2 class="section-title">What Research Reveals</h2>
+                <p>Analysis of thousands of interviews shows distinct patterns between those who succeed and those who don't.</p>
+                
+                <div class="compare-grid">
+                    <div class="compare-success">
+                        <h4 class="mb-3"><i class="fas fa-crown me-2" style="color: #10b981;"></i>Successful Candidates</h4>
+                        <ul class="compare-list">
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Speak with specificity and consistency</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Use the company's name and demonstrate research</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Maintain eye contact and smile genuinely</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Ask thoughtful, informed questions</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Support every claim with concrete examples</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Speak 60-70% of the conversation time</li>
+                        </ul>
+                    </div>
+                    <div class="compare-fail">
+                        <h4 class="mb-3"><i class="fas fa-skull me-2" style="color: #ef4444;"></i>Common Pitfalls</h4>
+                        <ul class="compare-list">
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Vague, generic responses without specifics</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> No company-specific knowledge shown</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Minimal eye contact, neutral expression</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> "No questions" at the end</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Short, unrevealing one-sentence answers</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Negative comments about past employers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15 Preparation Strategies -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-icon"><i class="fas fa-list-check"></i></div>
+                <h2 class="section-title">The Complete Preparation Blueprint</h2>
+                <p>15 proven strategies used by top performers to enter interviews with confidence and clarity.</p>
+                
+                <div class="tips-grid">
+                    <div class="tip-item"><div class="tip-number">01</div><span>🔍 Research company mission, values & recent news</span></div>
+                    <div class="tip-item"><div class="tip-number">02</div><span>📋 Analyze job description word by word</span></div>
+                    <div class="tip-item"><div class="tip-number">03</div><span>⭐ Prepare 5-7 STAR stories for key competencies</span></div>
+                    <div class="tip-item"><div class="tip-number">04</div><span>💭 Craft 5-7 thoughtful questions for interviewers</span></div>
+                    <div class="tip-item"><div class="tip-number">05</div><span>👔 Dress one level above company culture</span></div>
+                    <div class="tip-item"><div class="tip-number">06</div><span>🧘 Practice power poses and confident posture</span></div>
+                    <div class="tip-item"><div class="tip-number">07</div><span>📊 Quantify achievements — numbers create impact</span></div>
+                    <div class="tip-item"><div class="tip-number">08</div><span>🌱 Frame weaknesses as growth journeys</span></div>
+                    <div class="tip-item"><div class="tip-number">09</div><span>🎭 Conduct 3-5 mock interviews with feedback</span></div>
+                    <div class="tip-item"><div class="tip-number">10</div><span>⏰ Arrive 15 minutes early (never late)</span></div>
+                    <div class="tip-item"><div class="tip-number">11</div><span>✉️ Send thank-you note within 24 hours</span></div>
+                    <div class="tip-item"><div class="tip-number">12</div><span>📱 Silence phone completely during interview</span></div>
+                    <div class="tip-item"><div class="tip-number">13</div><span>💧 Bring water — pauses are professional</span></div>
+                    <div class="tip-item"><div class="tip-number">14</div><span>📁 Bring 3-5 copies of your CV</span></div>
+                    <div class="tip-item"><div class="tip-number">15</div><span>📝 Follow up strategically after 5-7 days</span></div>
+                </div>
+            </div>
+
+            <!-- Do's and Don'ts -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-icon"><i class="fas fa-thumbs-up"></i></div>
+                <h2 class="section-title">Professional Playbook: Do's & Don'ts</h2>
+                
+                <div class="do-dont-grid">
+                    <div class="do-card">
+                        <h4><i class="fas fa-thumbs-up me-2"></i>The Professional's DO's</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Research the company's competitors and industry trends</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Practice STAR method until it feels natural</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Mirror the interviewer's energy and pace</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Use the interviewer's name naturally</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Keep water nearby — take pauses when needed</li>
+                            <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Send a personalized thank-you email within 24 hours</li>
+                        </ul>
+                    </div>
+                    <div class="dont-card">
+                        <h4><i class="fas fa-thumbs-down me-2"></i>Critical DON'Ts</h4>
+                        <ul>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Speak negatively about past employers or colleagues</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Interrupt or finish the interviewer's sentences</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Check your phone during the interview</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Overshare personal information or controversial topics</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Sound robotic — be natural, not memorized</li>
+                            <li><i class="fas fa-times-circle" style="color: #ef4444;"></i> Lie or exaggerate — authenticity wins</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top 10 Interview Questions -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-icon"><i class="fas fa-question"></i></div>
+                <h2 class="section-title">The 10 Most Asked Interview Questions</h2>
+                <p>According to analysis of over 10,000 interviews, these questions appear in nearly 90% of all professional interviews.</p>
+                
+                <div id="questionsAccordion">
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "Tell me about yourself."</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> The "elevator pitch" — 90 seconds covering your professional journey, relevant skills, and why you're here. Structure: Present → Past → Future.</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "Why do you want to work here?"</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> Tests your research. Connect their mission to your values. Reference specific projects, culture elements, or recent achievements you admire.</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "What are your greatest strengths?"</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> Choose 2-3 strengths directly from the job description. Support each with a brief STAR example. Be specific, not humble.</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "What's your biggest weakness?"</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> Choose a real but non-critical weakness. Show awareness and action: "I've improved by..." Never use "perfectionism" — it's cliché.</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "Describe a challenge you overcame."</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> The classic behavioral question. Perfect for STAR method. Choose a meaningful challenge with measurable results.</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "How do you handle pressure?"</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> They want systems, not heroics. Share your time management framework, prioritization methods, and how you maintain quality under deadlines.</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "Where do you see yourself in 5 years?"</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> Show ambition AND commitment. "I want to grow into a leadership role while developing expertise in X at this company."</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "Why did you leave your last role?"</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> Never negative. Focus on growth, new challenges, or alignment with career direction. "I learned everything I could and wanted to expand..."</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "Describe a time you worked in a team."</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> Highlight collaboration, conflict resolution, and shared success. Show your specific contribution to collective achievement.</p></div></div>
+                    
+                    <div class="question-item"><div class="question-header" onclick="toggleQuestion(this)"><span>📌 "Do you have questions for us?"</span><i class="fas fa-chevron-down"></i></div>
+                    <div class="question-answer"><p><strong>Strategy:</strong> Always say yes. Ask about team culture, growth opportunities, challenges they're facing, or what success looks like in this role.</p></div></div>
+                </div>
+            </div>
+
+           
+
+            <!-- Personal Reflection -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="450">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h2 class="section-title">My Reflection</h2>
+                
+                <div class="reflection-box">
+                    <p style="font-size: 1.1rem;">"This module transformed how I approach interviews. I now understand that preparation isn't just about rehearsing answers — it's about presence, listening, and genuine connection. The STAR method gives me structure, the 93% rule reminds me of non-verbal power, and the research strategies help me walk in with authentic confidence."</p>
+                    <p class="mt-3"><i class="fas fa-check-circle me-2"></i> I am now interview-ready and confident.</p>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(65,88,208,0.05), rgba(65,88,208,0.02));">
+                            <h5><i class="fas fa-lightbulb me-2" style="color: #4158D0;"></i> Key Insights Gained:</h5>
+                            <ul class="mb-0"><li>93% of communication impact is non-verbal</li><li>STAR method structures behavioral answers effectively</li><li>Company research separates great from good candidates</li><li>Professional presence starts before you speak</li></ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(200,80,192,0.05), rgba(200,80,192,0.02));">
+                            <h5><i class="fas fa-rocket me-2" style="color: #C850C0;"></i> Commitment to Action:</h5>
+                            <ul class="mb-0"><li>Practice mock interviews with peers weekly</li><li>Prepare 5 STAR stories before every interview</li><li>Research every company for 2 hours minimum</li><li>Send personalized thank-you emails within 24 hours</li></ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <span class="badge" style="background: linear-gradient(135deg, #4158D0, #C850C0); color: white; padding: 0.8rem 2rem; border-radius: 60px; font-size: 1rem;">
+                        <i class="fas fa-star me-2"></i> Fully prepared and confident for my next interview
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="module-nav">
+            <a href="cv.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous Module: CV Writing</a>
+            <a href="portfolio.html" class="nav-btn next">Next Module: Portfolio Writing <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="mb-2">✨ ProfSkills</h3>
+                    <p style="opacity: 0.7;">Module 3: Interview Skills • Mastering the Art of Professional Interviews</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2026 Professional Skills Portfolio | SLIIT CITY UNI | HDIT</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50, easing: 'ease-out-cubic' });
+        
+        window.addEventListener('scroll', function() { 
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50); 
+        });
+        
+        function toggleQuestion(element) { 
+            element.closest('.question-item').classList.toggle('active'); 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Negotiation Skills | ProfSkills</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .unified-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(145deg, #f0f4fc 0%, #e8eefa 40%, #e0e8f5 100%);
+        }
+
+        .unified-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(65, 88, 208, 0.06), transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(200, 80, 192, 0.05), transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(255, 140, 66, 0.04), transparent 50%);
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .orb-soft1 { width: 500px; height: 500px; background: #4158D0; top: -150px; left: -100px; animation: floatSoft 22s infinite alternate; }
+        .orb-soft2 { width: 450px; height: 450px; background: #C850C0; bottom: -120px; right: -80px; animation: floatSoft 24s infinite alternate reverse; }
+        .orb-soft3 { width: 350px; height: 350px; background: #FF8C42; top: 45%; left: 65%; animation: floatSoft 19s infinite alternate; }
+
+        @keyframes floatSoft {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -25px) scale(1.08); }
+        }
+
+        /* ========= ROUNDED PROFESSIONAL NAVBAR ========= */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 60px !important;
+            padding: 0.7rem 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(65, 88, 208, 0.12);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            top: 12px;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #2b3bb3, #b13e9e, #e56b2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b !important;
+            margin: 0 0.2rem;
+            padding: 0.55rem 1.2rem !important;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(65, 88, 208, 0.1);
+            color: #4158D0 !important;
+        }
+
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(65, 88, 208, 0.15);
+            border-radius: 28px;
+            padding: 0.7rem 0.5rem;
+            min-width: 310px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+            margin-top: 12px;
+        }
+
+        .dropdown-item {
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .dropdown-item i { width: 28px; font-size: 1rem; color: #4158D0; }
+        .dropdown-item:hover { background: #f0f3ff; transform: translateX(5px); color: #1e2a5c; }
+        .dropdown-item:hover i { color: #C850C0; }
+        .dropdown-divider { margin: 0.5rem 0.8rem; border-color: #eef2ff; }
+
+        /* Module Header */
+        .module-header {
+            padding: 8rem 0 3rem;
+            position: relative;
+        }
+
+        .module-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2d3a5e;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px -10px rgba(65, 88, 208, 0.2);
+        }
+
+        .module-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Definition Hero with Image */
+        .definition-hero {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.1), rgba(200, 80, 192, 0.08));
+            border-radius: 48px;
+            padding: 2.8rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(65, 88, 208, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px -15px rgba(65, 88, 208, 0.15);
+        }
+        .definition-hero:hover { transform: translateY(-5px); box-shadow: 0 25px 45px -18px rgba(65, 88, 208, 0.25); }
+        .hero-image-container { border-radius: 28px; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15); transition: all 0.4s ease; }
+        .hero-image-container:hover { transform: scale(1.02); }
+        .hero-image { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+        .definition-text { font-size: 1.15rem; line-height: 1.65; color: #2d3a5e; }
+        .definition-highlight { background: linear-gradient(135deg, #4158D0, #C850C0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+        /* Content Cards */
+        .content-section { margin: 4rem 0; }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+        .section-title i { font-size: 1.8rem; margin-right: 0.5rem; color: #4158D0; }
+        
+        .content-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 44px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px -20px rgba(65, 88, 208, 0.15);
+        }
+        .content-card:hover { transform: translateY(-6px); background: rgba(255, 255, 255, 0.94); box-shadow: 0 30px 50px -20px rgba(65, 88, 208, 0.25); }
+        
+        .card-icon {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.7));
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #4158D0;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 20px -8px rgba(65, 88, 208, 0.2);
+        }
+
+        /* Key Principles Grid - Enhanced Boxes */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .principle-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 25px -12px rgba(65, 88, 208, 0.12);
+            border: 1px solid rgba(65, 88, 208, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4158D0, #C850C0, #FF8C42);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        .principle-card:hover { transform: translateY(-8px); box-shadow: 0 20px 35px -15px rgba(65, 88, 208, 0.2); }
+        .principle-card:hover::before { transform: scaleX(1); }
+        .principle-number { font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, #4158D0, #C850C0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.8rem; }
+        .principle-card h5 { font-weight: 700; margin-bottom: 0.5rem; }
+        .principle-card p { color: #5b6e8c; font-size: 0.85rem; line-height: 1.5; }
+
+        /* Negotiation Process Steps - Enhanced */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .step-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 25px -12px rgba(65, 88, 208, 0.1);
+            border: 1px solid rgba(65, 88, 208, 0.08);
+        }
+        .step-card:hover { transform: translateY(-8px); background: linear-gradient(135deg, #ffffff, #f8faff); box-shadow: 0 20px 35px -12px rgba(65, 88, 208, 0.2); }
+        .step-number { width: 55px; height: 55px; background: linear-gradient(135deg, #4158D0, #C850C0); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem; margin: 0 auto 1rem; box-shadow: 0 8px 15px -5px rgba(65, 88, 208, 0.3); }
+        .step-card h5 { font-weight: 700; margin-bottom: 0.5rem; }
+        .step-card p { color: #5b6e8c; font-size: 0.8rem; }
+
+        /* BATNA Section - Enhanced */
+        .batna-box {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.1), rgba(200, 80, 192, 0.08));
+            border-radius: 38px;
+            padding: 2.2rem;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(65, 88, 208, 0.15);
+        }
+        .batna-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+        .batna-step {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 8px 18px -8px rgba(0,0,0,0.05);
+        }
+        .batna-step:hover { transform: translateY(-4px); background: linear-gradient(135deg, #ffffff, #fafbff); }
+        .batna-step .step-num { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #4158D0, #C850C0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .batna-step small { color: #5b6e8c; font-weight: 500; }
+
+        /* Strategies Grid - Enhanced */
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .strategy-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 8px 18px -8px rgba(0,0,0,0.05);
+            border: 1px solid rgba(65, 88, 208, 0.06);
+        }
+        .strategy-card:hover { transform: translateX(8px); background: linear-gradient(135deg, #ffffff, #f8faff); border-color: rgba(65, 88, 208, 0.15); }
+        .strategy-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #4158D0, #C850C0); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; box-shadow: 0 6px 12px -5px rgba(65, 88, 208, 0.3); }
+        .strategy-card span { font-weight: 600; color: #1e293b; }
+
+        /* Common Mistakes - Enhanced */
+        .mistakes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+        .mistake-card {
+            background: rgba(239, 68, 68, 0.08);
+            border-radius: 28px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(239, 68, 68, 0.1);
+        }
+        .mistake-card:hover { transform: translateY(-6px); background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.2); }
+        .mistake-icon { font-size: 2.2rem; color: #ef4444; margin-bottom: 0.8rem; }
+        .mistake-card h6 { font-weight: 700; margin-bottom: 0.3rem; }
+        .mistake-card p { font-size: 0.75rem; color: #7f8c9a; }
+
+        /* Quote Box - Enhanced */
+        .quote-box {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            border-radius: 48px;
+            padding: 2.8rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(65, 88, 208, 0.4);
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 25px;
+            font-size: 12rem;
+            color: rgba(255, 255, 255, 0.08);
+            font-family: serif;
+        }
+        .quote-text { font-size: 1.35rem; font-style: italic; position: relative; z-index: 1; font-weight: 500; }
+
+        /* Highlight Learning - Enhanced */
+        .highlight-learning {
+            background: linear-gradient(135deg, rgba(65, 88, 208, 0.12), rgba(200, 80, 192, 0.1));
+            border-radius: 44px;
+            padding: 2rem;
+            border-left: 6px solid #4158D0;
+            transition: all 0.3s;
+        }
+        .highlight-learning:hover { transform: translateX(5px); background: linear-gradient(135deg, rgba(65, 88, 208, 0.16), rgba(200, 80, 192, 0.13)); }
+        .learning-bullet { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem; font-size: 0.95rem; background: rgba(255,255,255,0.5); padding: 0.6rem 1rem; border-radius: 20px; }
+        .learning-bullet i { color: #10b981; font-size: 1.1rem; }
+
+        /* Reflection Box - Enhanced */
+        .reflection-box {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            border-radius: 44px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+        }
+        .reflection-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 25px;
+            font-size: 9rem;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: serif;
+        }
+
+        /* Navigation */
+        .module-nav { display: flex; justify-content: space-between; margin: 4rem 0; }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: #2d3a5e;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .nav-btn:hover { background: linear-gradient(135deg, #4158D0, #C850C0); color: white; transform: translateX(-6px); border-color: transparent; box-shadow: 0 8px 20px rgba(65, 88, 208, 0.3); }
+        .nav-btn.next:hover { transform: translateX(6px); }
+
+        footer {
+            background: linear-gradient(135deg, #1a2639, #2d3a5e);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 5rem;
+            border-radius: 60px 60px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .module-title { font-size: 2.5rem; }
+            .process-steps { grid-template-columns: 1fr; }
+            .batna-steps { grid-template-columns: 1fr; }
+            .strategies-grid { grid-template-columns: 1fr; }
+            .mistakes-grid { grid-template-columns: repeat(2, 1fr); }
+            .navbar { width: 94%; padding: 0.5rem 1.2rem; border-radius: 40px !important; }
+            .navbar-brand { font-size: 1.3rem; }
+            .content-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="unified-bg"></div>
+    <div class="ambient-orb orb-soft1"></div>
+    <div class="ambient-orb orb-soft2"></div>
+    <div class="ambient-orb orb-soft3"></div>
+
+    <!-- ROUNDED PROFESSIONAL NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="Home.html">✨ ProfSkills</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Home.html">🏠 Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">📚 All Modules</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="Intro.html"><i class="fas fa-user-graduate"></i> Employability Skills</a></li>
+                            <li><a class="dropdown-item" href="cv.html"><i class="fas fa-file-alt"></i> CV & Cover Letters</a></li>
+                            <li><a class="dropdown-item" href="InterviewSkills.html"><i class="fas fa-users"></i> Interview Skills</a></li>
+                            <li><a class="dropdown-item" href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Writing</a></li>
+                            <li><a class="dropdown-item" href="Emotional.html"><i class="fas fa-heart"></i> Emotional Intelligence</a></li>
+                            <li><a class="dropdown-item" href="Negotiation.html"><i class="fas fa-handshake"></i> Negotiation Skills</a></li>
+                            <li><a class="dropdown-item" href="Telephone.html"><i class="fas fa-envelope"></i> Email & Telephone Etiquette</a></li>
+                            <li><a class="dropdown-item" href="Dining.html"><i class="fas fa-utensils"></i> Dining Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="Grooming.html"><i class="fas fa-user-check"></i> Grooming Etiquettes</a></li>
+                            <li><a class="dropdown-item" href="CodeOfEthics.html"><i class="fas fa-shield-alt"></i> Code of Ethics IT</a></li>
+                            <li><a class="dropdown-item" href="Project.html"><i class="fas fa-users-cog"></i> Our Project</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="module-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center" data-aos="fade-up">
+                    <div class="module-badge" style="margin: 0 auto 2rem auto;">
+                        <i class="fas fa-handshake"></i>
+                        <span>MODULE 6 • NEGOTIATION SKILLS</span>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h1 class="module-title">The Art of <span class="gradient-text">Negotiation</span></h1>
+                    <p style="font-size: 1.2rem; color: #4a5b7a; max-width: 700px; margin: 0 auto;">Mastering win-win outcomes through preparation, strategy, and effective communication.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <!-- Definition Hero with Image -->
+            <div class="definition-hero" data-aos="fade-up">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 text-center">
+                        <div class="hero-image-container">
+                            <img src="pic10.png" alt="Business Negotiation" class="hero-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="definition-text">
+                            <p><span class="definition-highlight">Negotiation</span> is a structured process through which two or more parties attempt to reach a mutually acceptable agreement. It involves the exchange of offers, counteroffers, and commitments to resolve differences.</p>
+                            <p class="mt-3">Effective negotiation aims to achieve outcomes that satisfy both business objectives and <span class="definition-highlight">long-term relationships</span>. It's not about winning at the other's expense — it's about creating value for everyone involved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Harvey Mackay Quote -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="quote-box">
+                    <p class="quote-text">"You do not get what you want. You get what you negotiate."</p>
+                    <p class="mt-3" style="opacity: 0.9; font-weight: 500;">— HARVEY MACKAY</p>
+                </div>
+            </div>
+
+            <!-- 7 Key Principles -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fas fa-gem"></i></div>
+                <h2 class="section-title">7 Key Negotiation Principles</h2>
+                <p>Based on the core tenets of principled negotiation.</p>
+                
+                <div class="principles-grid">
+                    <div class="principle-card"><div class="principle-number">01</div><h5>People Before Problems</h5><p>Separate relationship issues from substantive issues</p></div>
+                    <div class="principle-card"><div class="principle-number">02</div><h5>Trust and Verify</h5><p>Build trust while maintaining accountability</p></div>
+                    <div class="principle-card"><div class="principle-number">03</div><h5>Focus on Interests</h5><p>Look beyond positions to underlying needs</p></div>
+                    <div class="principle-card"><div class="principle-number">04</div><h5>Invest in Options</h5><p>Create multiple possibilities before deciding</p></div>
+                    <div class="principle-card"><div class="principle-number">05</div><h5>Divide with Reason</h5><p>Use objective criteria, not willpower</p></div>
+                    <div class="principle-card"><div class="principle-number">06</div><h5>Mind Power</h5><p>Stay mentally sharp and emotionally balanced</p></div>
+                    <div class="principle-card"><div class="principle-number">07</div><h5>Co-own the Process</h5><p>Collaborate on how you'll negotiate together</p></div>
+                </div>
+            </div>
+
+            <!-- 4-Stage Negotiation Process -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-icon"><i class="fas fa-chart-simple"></i></div>
+                <h2 class="section-title">The Negotiation Process</h2>
+                
+                <div class="process-steps">
+                    <div class="step-card"><div class="step-number">1</div><h5>Preparation</h5><p>Research goals, understand counterpart, identify solutions</p></div>
+                    <div class="step-card"><div class="step-number">2</div><h5>Bargaining</h5><p>Create value despite differences</p></div>
+                    <div class="step-card"><div class="step-number">3</div><h5>Closing</h5><p>Reach agreement or end discussion professionally</p></div>
+                    <div class="step-card"><div class="step-number">4</div><h5>Learning</h5><p>Reflect and improve for next time</p></div>
+                </div>
+            </div>
+
+            <!-- Preparation Steps -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fas fa-clipboard-list"></i></div>
+                <h2 class="section-title">Preparation: The Key to Success</h2>
+                <p>"Before entering any negotiation, know your goals, understand your counterpart, and research potential solutions."</p>
+                
+                <div class="row mt-4 g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 mb-2" style="background: rgba(65,88,208,0.08); border-radius: 20px;"><i class="fas fa-handshake me-2" style="color:#4158D0;"></i> Build a Relationship</div>
+                        <div class="p-3 rounded-4 mb-2" style="background: rgba(65,88,208,0.08); border-radius: 20px;"><i class="fas fa-bullseye me-2" style="color:#4158D0;"></i> Set Clear Goals</div>
+                        <div class="p-3 rounded-4 mb-2" style="background: rgba(65,88,208,0.08); border-radius: 20px;"><i class="fas fa-chart-line me-2" style="color:#4158D0;"></i> Know Your BATNA</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 mb-2" style="background: rgba(200,80,192,0.08); border-radius: 20px;"><i class="fas fa-chess-board me-2" style="color:#C850C0;"></i> Strategize</div>
+                        <div class="p-3 rounded-4 mb-2" style="background: rgba(200,80,192,0.08); border-radius: 20px;"><i class="fas fa-random me-2" style="color:#C850C0;"></i> Be Ready to Improvise</div>
+                        <div class="p-3 rounded-4 mb-2" style="background: rgba(200,80,192,0.08); border-radius: 20px;"><i class="fas fa-graduation-cap me-2" style="color:#C850C0;"></i> Know What Not to Do</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BATNA Section -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-icon"><i class="fas fa-chess-queen"></i></div>
+                <h2 class="section-title">Understanding BATNA</h2>
+                
+                <div class="batna-box">
+                    <p><span class="definition-highlight" style="font-size: 1.2rem;">BATNA</span> = <strong>Best Alternative to a Negotiated Agreement</strong></p>
+                    <p class="mt-2">Your fallback option if negotiations fail. Rather than an escape plan, it's a strategic anchor. A strong BATNA increases bargaining power and confidence.</p>
+                    
+                    <div class="batna-steps">
+                        <div class="batna-step"><div class="step-num">1</div><small>List All Alternatives</small></div>
+                        <div class="batna-step"><div class="step-num">2</div><small>Evaluate Effectiveness</small></div>
+                        <div class="batna-step"><div class="step-num">3</div><small>Set Walk-Away Threshold</small></div>
+                        <div class="batna-step"><div class="step-num">4</div><small>Reassess Throughout</small></div>
+                    </div>
+                    
+                    <p class="mt-3 fst-italic text-center" style="color: #2d3a5e;">"Strong negotiations begin before you enter the room; they begin with your BATNA."</p>
+                </div>
+            </div>
+
+            <!-- Communication & Strategies -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-icon"><i class="fas fa-comments"></i></div>
+                <h2 class="section-title">Communication & Strategy</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="mb-3"><i class="fas fa-ear-listen me-2" style="color:#4158D0;"></i>Key Communication Skills</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2 p-2 rounded-3" style="background: rgba(65,88,208,0.05);"><i class="fas fa-check-circle me-2" style="color:#10b981;"></i> Active Listening</li>
+                            <li class="mb-2 p-2 rounded-3" style="background: rgba(65,88,208,0.05);"><i class="fas fa-check-circle me-2" style="color:#10b981;"></i> Effective Questioning</li>
+                            <li class="mb-2 p-2 rounded-3" style="background: rgba(65,88,208,0.05);"><i class="fas fa-check-circle me-2" style="color:#10b981;"></i> Building Rapport</li>
+                            <li class="mb-2 p-2 rounded-3" style="background: rgba(65,88,208,0.05);"><i class="fas fa-check-circle me-2" style="color:#10b981;"></i> Creating Win-Win Solutions</li>
+                            <li class="mb-2 p-2 rounded-3" style="background: rgba(65,88,208,0.05);"><i class="fas fa-check-circle me-2" style="color:#10b981;"></i> Strategic Empathy</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="mb-3"><i class="fas fa-chart-line me-2" style="color:#C850C0;"></i>Negotiation Strategies</h5>
+                        <div class="strategies-grid">
+                            <div class="strategy-card"><div class="strategy-icon"><i class="fas fa-hand-peace"></i></div><span>Collaborative</span></div>
+                            <div class="strategy-card"><div class="strategy-icon"><i class="fas fa-gavel"></i></div><span>Competitive</span></div>
+                            <div class="strategy-card"><div class="strategy-icon"><i class="fas fa-handshake"></i></div><span>Compromising</span></div>
+                            <div class="strategy-card"><div class="strategy-icon"><i class="fas fa-person-walking-arrow-right"></i></div><span>Avoiding</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Mistakes -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h2 class="section-title">Common Negotiation Mistakes</h2>
+                
+                <div class="mistakes-grid">
+                    <div class="mistake-card"><div class="mistake-icon"><i class="fas fa-clock"></i></div><h6>Lack of Preparation</h6><p>Entering without research</p></div>
+                    <div class="mistake-card"><div class="mistake-icon"><i class="fas fa-chart-line"></i></div><h6>Ignoring BATNA</h6><p>No walk-away position</p></div>
+                    <div class="mistake-card"><div class="mistake-icon"><i class="fas fa-angry"></i></div><h6>Emotional Reactions</h6><p>Letting feelings drive decisions</p></div>
+                    <div class="mistake-card"><div class="mistake-icon"><i class="fas fa-brain"></i></div><h6>Cognitive Biases</h6><p>Anchoring, overconfidence</p></div>
+                </div>
+            </div>
+
+            <!-- Closing the Deal -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-icon"><i class="fas fa-file-signature"></i></div>
+                <h2 class="section-title">Closing the Deal</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-check-circle me-2" style="color:#4158D0;"></i>Effective Closing Techniques</h5>
+                        <ul class="mt-2" style="list-style: none; padding-left: 0;">
+                            <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#4158D0;"></i> Negotiate the process</li>
+                            <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#4158D0;"></i> Set benchmarks and deadlines</li>
+                            <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#4158D0;"></i> Take a break when needed</li>
+                            <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#4158D0;"></i> Bring in a trusted third party</li>
+                            <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#4158D0;"></i> Set up a contingent contract</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(16,185,129,0.04)); border-radius: 28px;">
+                            <p class="mb-0"><strong><i class="fas fa-lightbulb me-2" style="color:#10b981;"></i>Key Takeaway:</strong> Mastering the art of negotiation takes practice, but the rewards are worth it. By following these principles, you can achieve successful outcomes while maintaining positive relationships.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+
+            <!-- My Reflection -->
+            <div class="content-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h2 class="section-title">My Reflection</h2>
+                
+                <div class="reflection-box">
+                    <p style="font-size: 1.1rem;">"This module transformed my understanding of negotiation. I used to think negotiation was about winning at all costs. Now I see it as a collaborative process of creating value while protecting my interests. BATNA gave me confidence — knowing my walk-away point frees me to explore creative solutions without fear. The focus on interests over positions was a game-changer for how I approach disagreements."</p>
+                    <p class="mt-3"><i class="fas fa-check-circle me-2"></i> I am now equipped to negotiate with confidence and integrity.</p>
+                </div>
+                
+                <div class="row mt-4 g-4">
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(65,88,208,0.08), rgba(65,88,208,0.03)); border-radius: 28px;">
+                            <h5><i class="fas fa-lightbulb me-2" style="color: #4158D0;"></i> Key Takeaways:</h5>
+                            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+                                <li class="mb-2"><i class="fas fa-check me-2" style="color:#10b981;"></i> Negotiation = structured process for mutual agreement</li>
+                                <li class="mb-2"><i class="fas fa-check me-2" style="color:#10b981;"></i> BATNA determines bargaining power</li>
+                                <li class="mb-2"><i class="fas fa-check me-2" style="color:#10b981;"></i> 7 principles guide principled negotiation</li>
+                                <li class="mb-2"><i class="fas fa-check me-2" style="color:#10b981;"></i> Preparation is the #1 success factor</li>
+                                <li class="mb-2"><i class="fas fa-check me-2" style="color:#10b981;"></i> Win-win outcomes build lasting relationships</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(200,80,192,0.08), rgba(200,80,192,0.03)); border-radius: 28px;">
+                            <h5><i class="fas fa-rocket me-2" style="color: #C850C0;"></i> My Action Plan:</h5>
+                            <ul class="mb-0" style="list-style: none; padding-left: 0;">
+                                <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#C850C0;"></i> Always identify my BATNA before any negotiation</li>
+                                <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#C850C0;"></i> Prepare 3-5 creative options in advance</li>
+                                <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#C850C0;"></i> Practice active listening daily</li>
+                                <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#C850C0;"></i> Separate people from problems</li>
+                                <li class="mb-2"><i class="fas fa-arrow-right me-2" style="color:#C850C0;"></i> Debrief every negotiation to learn</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <span class="badge" style="background: linear-gradient(135deg, #4158D0, #C850C0); color: white; padding: 0.8rem 2rem; border-radius: 60px; font-size: 1rem; box-shadow: 0 8px 18px rgba(65,88,208,0.3);">
+                        <i class="fas fa-star me-2"></i> Confident, prepared, and ready to negotiate win-win outcomes
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="module-nav">
+            <a href="Emotional.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Previous: Emotional Intelligence</a>
+            <a href="Telephone.html" class="nav-btn next">Next: Email & Telephone Etiquette <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="mb-2">✨ ProfSkills</h3>
+                    <p style="opacity: 0.7;">Module 6: Negotiation Skills • Mastering Win-Win Outcomes</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">© 2026 Professional Skills Portfolio | SLIIT CITY UNI | HDIT</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50, easing: 'ease-out-cubic' });
+        window.addEventListener('scroll', function() { 
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50); 
+        });
+    </script>
+</body>
+</html>
